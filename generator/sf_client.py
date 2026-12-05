@@ -53,4 +53,18 @@ class Salesforce:
                 if not result["success"]:
                     raise SystemExit(f"Insert into {sobject} failed: {result['errors']}")
                 ids.append(result["id"])
+
+
+    def update(self, sobject, records):
+        """Update records (each dict needs an 'Id') in batches of 200."""
+        for i in range(0, len(records), 200):
+            batch = [{"attributes": {"type": sobject}, **r} for r in records[i:i + 200]]
+            results = self._check(self.session.patch(
+                f"{self.base}/composite/sobjects",
+                json={"allOrNone": True, "records": batch},
+                timeout=120,
+            ))
+            for result in results:
+                if not result["success"]:
+                    raise SystemExit(f"Update of {sobject} failed: {result['errors']}")
         return ids
