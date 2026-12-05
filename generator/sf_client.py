@@ -39,32 +39,36 @@ class Salesforce:
             rows += data["records"]
         return rows
 
-    def insert(self, sobject, records):
-        """Create records in batches of 200. Returns the new Ids in order."""
+    def _send(self, method, sobject, records, label):
         ids = []
         for i in range(0, len(records), 200):
             batch = [{"attributes": {"type": sobject}, **r} for r in records[i:i + 200]]
-            results = self._check(self.session.post(
-                f"{self.base}/composite/sobjects",
-                json={"allOrNone": True, "records": batch},
-                timeout=120,
+            results = self._check(self.session.request(
+                method, f"{self.base}/composite/sobjects",
+                json={"allOrNone": True, "records": batch}, timeout=120,
             ))
             for result in results:
                 if not result["success"]:
-                    raise SystemExit(f"Insert into {sobject} failed: {result['errors']}")
+                    raise SystemExit(f"{label} {sobject} failed: {result['errors']}")
                 ids.append(result["id"])
+        return ids
 
+    def insert(self, sobject, records):
+        """Create records in batches of 200. Returns the new Ids in order."""
+        return self._send("POST", sobject, records, "Insert into")
 
     def update(self, sobject, records):
         """Update records (each dict needs an 'Id') in batches of 200."""
-        for i in range(0, len(records), 200):
-            batch = [{"attributes": {"type": sobject}, **r} for r in records[i:i + 200]]
-            results = self._check(self.session.patch(
+        return self._send("PATCH", sobject, records, "Update of")
+
+    def delete(self, ids):
+        """Delete records by Id in batches of 200."""
+        for i in range(0, len(ids), 200):
+            results = self._check(self.session.delete(
                 f"{self.base}/composite/sobjects",
-                json={"allOrNone": True, "records": batch},
+                params={"ids": ",".join(ids[i:i + 200]), "allOrNone": "false"},
                 timeout=120,
             ))
             for result in results:
                 if not result["success"]:
-                    raise SystemExit(f"Update of {sobject} failed: {result['errors']}")
-        return ids
+                    raise SystemExit(f"Delete failed: {result['errors']}")
