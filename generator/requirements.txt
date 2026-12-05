@@ -1,2 +1,3 @@
 requests>=2.31
+Faker>=24
 google-cloud-bigquery>=3
