@@ -19,8 +19,6 @@ jobs:
           SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
           SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
         run: python seed_programs.py
-
-
       - name: Create funders and grants
         working-directory: generator
         env:
