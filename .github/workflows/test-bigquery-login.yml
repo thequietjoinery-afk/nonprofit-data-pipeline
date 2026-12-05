@@ -1,0 +1,27 @@
+name: Test BigQuery login
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.WIF_SERVICE_ACCOUNT }}
+
+      - name: List BigQuery datasets
+        run: |
+          pip install --quiet google-cloud-bigquery
+          python -c "
+          from google.cloud import bigquery
+          c = bigquery.Client(project='the-quiet-joinery-portfolio')
+          print('Datasets:', sorted(d.dataset_id for d in c.list_datasets()))
+          "
