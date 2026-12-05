@@ -1,9 +1,10 @@
 """Create the fictional nonprofit's programs as Campaigns: parent = program, child = program at a site.
-Safe to re-run: anything that already exists is skipped."""
+Safe to re-run: existing records are skipped and site targets are kept in sync with PROGRAMS."""
 from sf_client import Salesforce
 
-# Enrollment target per site for the whole period (Jan 2024 onward)
-PROGRAMS = {"Digital Skills": 60, "Job Readiness": 50, "Career Coaching": 40}
+# Enrollment target per site for the whole period (Jan 2024 onward).
+# Kept small so everything fits in Developer Edition storage (5 MB).
+PROGRAMS = {"Digital Skills": 20, "Job Readiness": 16, "Career Coaching": 12}
 STATES = ["CA", "MI", "AZ", "GA", "SD"]
 START_DATE = "2024-01-01"
 # (label, is_default, counts_as_responded, sort_order)
@@ -51,7 +52,16 @@ def main():
     if statuses:
         sf.insert("CampaignMemberStatus", statuses)
 
-    print(f"Programs created: {len(new_parents)} | Sites created: {len(new_children)} | Statuses added: {len(statuses)}")
+    # 4. Keep existing site targets in sync with PROGRAMS
+    sites = sf.query("SELECT Id, Enrollment_Target__c, Parent.Name FROM Campaign "
+                     "WHERE Data_Source__c = 'Synthetic' AND ParentId != null")
+    fixes = [{"Id": s["Id"], "Enrollment_Target__c": PROGRAMS[s["Parent"]["Name"]]}
+             for s in sites if s["Enrollment_Target__c"] != PROGRAMS[s["Parent"]["Name"]]]
+    if fixes:
+        sf.update("Campaign", fixes)
+
+    print(f"Programs created: {len(new_parents)} | Sites created: {len(new_children)} | "
+          f"Statuses added: {len(statuses)} | Targets updated: {len(fixes)}")
 
 
 if __name__ == "__main__":
