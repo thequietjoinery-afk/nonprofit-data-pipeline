@@ -26,8 +26,12 @@ def months_until(today):
 
 def main():
     sf = Salesforce()
-    if sf.query("SELECT Id FROM Contact WHERE Data_Source__c = 'Synthetic' LIMIT 1"):
-        raise SystemExit("Synthetic participants already exist - skipping.")
+    if sf.query("SELECT Id FROM CampaignMember WHERE Campaign.Data_Source__c = 'Synthetic' LIMIT 1"):
+        raise SystemExit("Synthetic enrollments already exist - skipping.")
+    leftovers = [r["Id"] for r in sf.query("SELECT Id FROM Contact WHERE Data_Source__c = 'Synthetic'")]
+    if leftovers:
+        sf.delete(leftovers)
+        print(f"Removed {len(leftovers)} participants left over from a failed run.")
     today = date.today()
     months = months_until(today)
     sites = sf.query("SELECT Id, Site_State__c, Enrollment_Target__c, Parent.Name FROM Campaign "
