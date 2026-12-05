@@ -2,7 +2,7 @@
 - Digital Skills enrolls ~40% less from July 2024 (Reach pattern)
 - Evening cohort drops out more often
 - 5 duplicate participants and 8 enrollments missing a date (QA issues)
-Runs once: stops if synthetic participants already exist."""
+Skips if enrollments already exist; otherwise removes leftovers from failed runs first."""
 import random
 import re
 from datetime import date
@@ -24,14 +24,26 @@ def months_until(today):
     return months
 
 
-def main():
-    sf = Salesforce()
-    if sf.query("SELECT Id FROM CampaignMember WHERE Campaign.Data_Source__c = 'Synthetic' LIMIT 1"):
-        raise SystemExit("Synthetic enrollments already exist - skipping.")
+def clean_up_failed_runs(sf):
     leftovers = [r["Id"] for r in sf.query("SELECT Id FROM Contact WHERE Data_Source__c = 'Synthetic'")]
     if leftovers:
         sf.delete(leftovers)
         print(f"Removed {len(leftovers)} participants left over from a failed run.")
+    orphans = [r["Id"] for r in sf.query(
+        "SELECT Id FROM Account WHERE RecordType.DeveloperName = 'HH_Account' "
+        "AND CreatedDate = LAST_N_DAYS:3 "
+        "AND Id NOT IN (SELECT AccountId FROM Contact WHERE AccountId != null)")]
+    if orphans:
+        sf.delete(orphans)
+        print(f"Removed {len(orphans)} empty households left over from failed runs.")
+
+
+def main():
+    sf = Salesforce()
+    if sf.query("SELECT Id FROM CampaignMember WHERE Campaign.Data_Source__c = 'Synthetic' LIMIT 1"):
+        raise SystemExit("Synthetic enrollments already exist - skipping.")
+    clean_up_failed_runs(sf)
+
     today = date.today()
     months = months_until(today)
     sites = sf.query("SELECT Id, Site_State__c, Enrollment_Target__c, Parent.Name FROM Campaign "
