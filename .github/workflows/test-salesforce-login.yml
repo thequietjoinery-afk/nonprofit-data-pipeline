@@ -1,0 +1,29 @@
+name: Test Salesforce login
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log in and count Contacts
+        env:
+          SF_DOMAIN: ${{ vars.SF_DOMAIN }}
+          SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
+          SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
+        run: |
+          python - <<'EOF'
+          import os, requests
+          d = os.environ["SF_DOMAIN"]
+          tok = requests.post(f"https://{d}/services/oauth2/token", data={
+              "grant_type": "client_credentials",
+              "client_id": os.environ["SF_CLIENT_ID"],
+              "client_secret": os.environ["SF_CLIENT_SECRET"]}).json()
+          if "access_token" not in tok:
+              raise SystemExit(f"Login failed: {tok}")
+          r = requests.get(f"https://{d}/services/data/v60.0/query",
+              params={"q": "SELECT COUNT() FROM Contact"},
+              headers={"Authorization": f"Bearer {tok['access_token']}"}).json()
+          print("Login OK. Contacts in org:", r["totalSize"])
+          EOF
