@@ -6,23 +6,22 @@ on:
 jobs:
   seed:
     runs-on: ubuntu-latest
+    env:
+      SF_DOMAIN: ${{ vars.SF_DOMAIN }}
+      SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
+      SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
+    defaults:
+      run:
+        working-directory: generator
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r generator/requirements.txt
+      - run: pip install -r requirements.txt
       - name: Create programs (Campaigns)
-        working-directory: generator
-        env:
-          SF_DOMAIN: ${{ vars.SF_DOMAIN }}
-          SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
-          SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
         run: python seed_programs.py
       - name: Create funders and grants
-        working-directory: generator
-        env:
-          SF_DOMAIN: ${{ vars.SF_DOMAIN }}
-          SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
-          SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
         run: python seed_funding.py
+      - name: Create participants and enrollments
+        run: python seed_participants.py
