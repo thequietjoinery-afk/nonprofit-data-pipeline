@@ -1,0 +1,11 @@
+config {
+  type: "view",
+  description: "Federal WIOA workforce grant dollars per state and fiscal year."
+}
+
+SELECT
+  fiscal_year,
+  state,
+  amount AS federal_wioa_amount,
+  per_capita AS federal_wioa_per_capita
+FROM ${ref("usaspending_workforce_grants")}

@@ -1,0 +1,13 @@
+config {
+  type: "view",
+  description: "Participants (synthetic Contacts). Duplicates are kept here so QA can find them."
+}
+
+SELECT
+  id AS participant_id,
+  first_name,
+  last_name,
+  LOWER(email) AS email,
+  mailing_state AS state,
+  account_id AS household_id
+FROM ${ref("sf_contact")}

@@ -1,0 +1,27 @@
+config {
+  type: "table",
+  schema: "marts",
+  description: "Q1 Reach: monthly and cumulative enrollments per program site vs. its target.",
+  bigquery: {
+    partitionBy: "DATE_TRUNC(enrollment_month, MONTH)",
+    clusterBy: ["program", "state"]
+  }
+}
+
+WITH monthly AS (
+  SELECT site_id, enrollment_month AS month, COUNT(*) AS enrollments
+  FROM ${ref("stg_enrollments")}
+  WHERE enrollment_date IS NOT NULL
+  GROUP BY site_id, month
+)
+
+SELECT
+  sites.program,
+  sites.state,
+  sites.site_name,
+  monthly.month AS enrollment_month,
+  monthly.enrollments,
+  SUM(monthly.enrollments) OVER (PARTITION BY sites.site_id ORDER BY monthly.month) AS cumulative_enrollments,
+  sites.enrollment_target
+FROM monthly
+JOIN ${ref("stg_sites")} AS sites USING (site_id)

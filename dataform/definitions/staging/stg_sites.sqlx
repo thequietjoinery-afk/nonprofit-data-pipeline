@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  description: "Program sites (child campaigns) with their parent program name."
+}
+
+SELECT
+  site.id AS site_id,
+  site.name AS site_name,
+  program.name AS program,
+  site.site_state AS state,
+  site.enrollment_target,
+  site.start_date
+FROM ${ref("sf_campaign")} AS site
+JOIN ${ref("sf_campaign")} AS program
+  ON site.parent_id = program.id

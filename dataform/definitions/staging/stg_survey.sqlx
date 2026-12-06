@@ -1,0 +1,17 @@
+config {
+  type: "view",
+  description: "Survey responses with an overall score (average of the three 1-5 ratings)."
+}
+
+SELECT
+  response_id,
+  contact_id AS participant_id,
+  campaign_id AS site_id,
+  survey_type,
+  submitted_date,
+  confidence,
+  job_readiness,
+  skills_self_rating,
+  satisfaction,
+  ROUND((confidence + job_readiness + skills_self_rating) / 3, 2) AS score
+FROM ${ref("survey_responses")}

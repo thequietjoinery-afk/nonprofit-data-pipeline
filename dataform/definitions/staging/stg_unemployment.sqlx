@@ -1,0 +1,14 @@
+config {
+  type: "view",
+  description: "Monthly labour-market figures per state (and 'US'), one column per measure."
+}
+
+SELECT
+  state,
+  period_date,
+  MAX(IF(measure = 'unemployment_rate', value, NULL)) AS unemployment_rate,
+  MAX(IF(measure = 'unemployed', value, NULL)) AS unemployed,
+  MAX(IF(measure = 'labor_force', value, NULL)) AS labor_force,
+  LOGICAL_OR(is_preliminary) AS is_preliminary
+FROM ${ref("bls_unemployment")}
+GROUP BY state, period_date

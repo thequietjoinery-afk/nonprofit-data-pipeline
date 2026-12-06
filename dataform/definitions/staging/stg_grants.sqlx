@@ -1,0 +1,22 @@
+config {
+  type: "view",
+  description: "Grants received, with funder and program names."
+}
+
+SELECT
+  grant_opp.id AS grant_id,
+  grant_opp.name AS grant_name,
+  funder.name AS funder,
+  program.name AS program,
+  grant_opp.amount,
+  grant_opp.amount_spent,
+  grant_opp.grant_period_start_date AS start_date,
+  grant_opp.grant_period_end_date AS end_date,
+  grant_opp.deliverables_target,
+  grant_opp.deliverables_completed
+FROM ${ref("sf_opportunity")} AS grant_opp
+LEFT JOIN ${ref("sf_account")} AS funder
+  ON grant_opp.account_id = funder.id
+LEFT JOIN ${ref("sf_campaign")} AS program
+  ON grant_opp.campaign_id = program.id
+WHERE grant_opp.record_type_developer_name = 'Grant'

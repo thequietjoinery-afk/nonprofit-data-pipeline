@@ -1,0 +1,46 @@
+config {
+  type: "table",
+  schema: "marts",
+  description: "Q5 Need context: monthly unemployment per site state vs. the US rate, our enrollments, and federal WIOA funding for that fiscal year.",
+  bigquery: {
+    partitionBy: "DATE_TRUNC(period_date, MONTH)",
+    clusterBy: ["state"]
+  }
+}
+
+WITH states AS (
+  SELECT state, period_date, unemployment_rate, unemployed, labor_force
+  FROM ${ref("stg_unemployment")}
+  WHERE state != 'US'
+),
+us AS (
+  SELECT period_date, unemployment_rate AS us_unemployment_rate
+  FROM ${ref("stg_unemployment")}
+  WHERE state = 'US'
+),
+our_enrollments AS (
+  SELECT s.state, e.enrollment_month AS period_date, COUNT(*) AS enrollments
+  FROM ${ref("stg_enrollments")} AS e
+  JOIN ${ref("stg_sites")} AS s USING (site_id)
+  WHERE e.enrollment_date IS NOT NULL
+  GROUP BY s.state, period_date
+)
+
+SELECT
+  states.state,
+  states.period_date,
+  states.unemployment_rate,
+  us.us_unemployment_rate,
+  ROUND(states.unemployment_rate - us.us_unemployment_rate, 1) AS gap_vs_us,
+  states.unemployed,
+  states.labor_force,
+  IFNULL(our_enrollments.enrollments, 0) AS enrollments,
+  fed.federal_wioa_amount,
+  fed.federal_wioa_per_capita
+FROM states
+LEFT JOIN us USING (period_date)
+LEFT JOIN our_enrollments USING (state, period_date)
+LEFT JOIN ${ref("stg_federal_workforce_grants")} AS fed
+  ON fed.state = states.state
+  AND fed.fiscal_year = EXTRACT(YEAR FROM states.period_date)
+    + IF(EXTRACT(MONTH FROM states.period_date) >= 10, 1, 0)

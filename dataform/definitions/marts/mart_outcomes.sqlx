@@ -1,0 +1,49 @@
+config {
+  type: "table",
+  schema: "marts",
+  description: "Q2 Outcomes: change in survey scores (post minus pre) and completion/dropout, by program, state and cohort. Change in scores, not causal impact.",
+  bigquery: { clusterBy: ["program", "cohort"] }
+}
+
+WITH pre AS (
+  SELECT participant_id, site_id, score FROM ${ref("stg_survey")} WHERE survey_type = 'pre'
+),
+post AS (
+  SELECT participant_id, site_id, score FROM ${ref("stg_survey")} WHERE survey_type = 'post'
+),
+enrollments AS (
+  SELECT e.participant_id, e.site_id, e.status, e.cohort, s.program, s.state
+  FROM ${ref("stg_enrollments")} AS e
+  JOIN ${ref("stg_sites")} AS s USING (site_id)
+),
+status_counts AS (
+  SELECT
+    program, state, cohort,
+    COUNT(*) AS enrollments,
+    COUNTIF(status = 'Completed') AS completed,
+    COUNTIF(status = 'Dropped') AS dropped
+  FROM enrollments
+  GROUP BY program, state, cohort
+),
+score_change AS (
+  SELECT
+    e.program, e.state, e.cohort,
+    COUNT(*) AS participants_with_pre_and_post,
+    ROUND(AVG(pre.score), 2) AS avg_pre_score,
+    ROUND(AVG(post.score), 2) AS avg_post_score,
+    ROUND(AVG(post.score - pre.score), 2) AS avg_score_change
+  FROM pre
+  JOIN post USING (participant_id, site_id)
+  JOIN enrollments AS e USING (participant_id, site_id)
+  GROUP BY e.program, e.state, e.cohort
+)
+
+SELECT
+  status_counts.*,
+  ROUND(SAFE_DIVIDE(dropped, completed + dropped), 3) AS dropout_rate,
+  score_change.participants_with_pre_and_post,
+  score_change.avg_pre_score,
+  score_change.avg_post_score,
+  score_change.avg_score_change
+FROM status_counts
+LEFT JOIN score_change USING (program, state, cohort)

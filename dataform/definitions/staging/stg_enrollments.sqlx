@@ -1,0 +1,14 @@
+config {
+  type: "view",
+  description: "One row per enrollment (a participant joining a program site)."
+}
+
+SELECT
+  id AS enrollment_id,
+  contact_id AS participant_id,
+  campaign_id AS site_id,
+  status,
+  cohort,
+  enrollment_date,
+  DATE_TRUNC(enrollment_date, MONTH) AS enrollment_month
+FROM ${ref("sf_campaign_member")}

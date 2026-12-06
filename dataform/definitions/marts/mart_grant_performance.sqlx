@@ -1,0 +1,31 @@
+config {
+  type: "table",
+  schema: "marts",
+  description: "Q3 Grant performance: spending and deliverables compared with time elapsed (15-point tolerance)."
+}
+
+WITH grants AS (
+  SELECT
+    *,
+    LEAST(GREATEST(
+      SAFE_DIVIDE(DATE_DIFF(CURRENT_DATE(), start_date, DAY), DATE_DIFF(end_date, start_date, DAY)),
+      0), 1) AS pct_time_elapsed,
+    CAST(SAFE_DIVIDE(amount_spent, amount) AS FLOAT64) AS pct_spent,
+    SAFE_DIVIDE(deliverables_completed, deliverables_target) AS pct_deliverables
+  FROM ${ref("stg_grants")}
+)
+
+SELECT
+  *,
+  CASE
+    WHEN CURRENT_DATE() > end_date THEN 'Closed'
+    WHEN pct_spent > pct_time_elapsed + 0.15 THEN 'Overspending'
+    WHEN pct_spent < pct_time_elapsed - 0.15 THEN 'Underspending'
+    ELSE 'On pace'
+  END AS spend_status,
+  CASE
+    WHEN CURRENT_DATE() > end_date THEN 'Closed'
+    WHEN pct_deliverables < pct_time_elapsed - 0.15 THEN 'Behind'
+    ELSE 'On track'
+  END AS deliverables_status
+FROM grants
