@@ -11,8 +11,7 @@
     --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
     --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
     --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
-    --us: #666666;
-    --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d; --good-text: #006c10;
+    --us: #666666; --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
     --banner-bg: #fff5e0; --banner-ink: #6b4a00;
   }
   @media (prefers-color-scheme: dark) {
@@ -21,7 +20,7 @@
       --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
       --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
       --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
-      --us: #9c9c9c; --good-text: #53c556; --banner-bg: #2b2210; --banner-ink: #f5d58a;
+      --us: #9c9c9c; --banner-bg: #2b2210; --banner-ink: #f5d58a;
     }
   }
   * { box-sizing: border-box; }
@@ -31,18 +30,31 @@
   h1 { font-size: 24px; font-weight: 600; margin: 0 0 4px; }
   h2 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
   .sub, .note { color: var(--ink-2); font-size: 13px; margin: 0; }
+  .applies { color: var(--ink-2); font-size: 12px; margin: 2px 0 0; }
   .banner { background: var(--banner-bg); color: var(--banner-ink); border-radius: 10px;
-            padding: 10px 14px; margin: 16px 0; font-size: 14px; }
-  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+            padding: 10px 14px; margin: 16px 0 0; font-size: 14px; }
+  .filters { position: sticky; top: 0; z-index: 10; background: var(--page); padding: 12px 0;
+             border-bottom: 1px solid var(--grid); margin-bottom: 8px; }
+  .filters form { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--ink-2); }
+  .field select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface);
+                  border: 1px solid var(--axis); border-radius: 8px; padding: 5px 8px; }
+  .range { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); }
+  .group { display: flex; gap: 12px; flex-wrap: wrap; padding: 6px 10px; border: 1px solid var(--ring); border-radius: 10px; background: var(--surface); }
+  .group-title { font-size: 12px; font-weight: 600; color: var(--ink); align-self: center; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  button.reset { font: inherit; font-size: 13px; background: none; border: 1px solid var(--axis); color: var(--ink);
+                 border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 16px; }
   .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; }
   .section { margin-top: 28px; }
   .section > .card + .card { margin-top: 16px; }
   .kpi .label { color: var(--ink-2); font-size: 13px; }
-  .kpi .value { font-size: 30px; font-weight: 600; margin: 2px 0; }
+  .kpi .value { font-size: 28px; font-weight: 600; margin: 2px 0; }
   .kpi .context { color: var(--ink-2); font-size: 13px; }
   .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 12px; }
-  .chart { position: relative; height: 280px; margin-top: 12px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+  .chart { position: relative; height: 280px; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
   th { text-align: left; color: var(--ink-2); font-weight: 500; border-bottom: 1px solid var(--axis); padding: 6px 8px; }
   td { border-bottom: 1px solid var(--grid); padding: 6px 8px; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -51,6 +63,7 @@
   details { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
   summary { cursor: pointer; }
   .scroll { overflow-x: auto; }
+  .empty { color: var(--ink-2); font-size: 14px; padding: 24px 0; text-align: center; }
   a { color: var(--s1); }
   footer { margin-top: 32px; color: var(--ink-2); font-size: 13px; }
 </style>
@@ -66,45 +79,74 @@
       <span id="updated"></span></div>
   </header>
 
+  <div class="filters" role="region" aria-label="Filters">
+    <form id="filters" onsubmit="return false">
+      <label class="field">Program<select id="f-program"></select></label>
+      <label class="field">State<select id="f-state"></select></label>
+      <label class="field">Cohort<select id="f-cohort"></select></label>
+      <div class="group" aria-label="Main period">
+        <span class="group-title"><span class="swatch" id="sw-main"></span>Main period</span>
+        <span class="range"><select id="f-main-start" aria-label="Main period start"></select>to<select id="f-main-end" aria-label="Main period end"></select></span>
+      </div>
+      <div class="group" aria-label="Comparison period">
+        <span class="group-title"><span class="swatch" id="sw-comp"></span>Compare to</span>
+        <select id="f-comp-mode" aria-label="Comparison type" class="field" style="font-size:14px;border:1px solid var(--axis);border-radius:8px;padding:5px 8px;background:var(--surface);color:var(--ink)">
+          <option value="previous">Previous period</option>
+          <option value="lastyear">Same months last year</option>
+          <option value="custom">Custom</option>
+          <option value="none">No comparison</option>
+        </select>
+        <span class="range" id="comp-range"><select id="f-comp-start" aria-label="Comparison start"></select>to<select id="f-comp-end" aria-label="Comparison end"></select></span>
+      </div>
+      <button type="button" class="reset" id="reset">Reset</button>
+    </form>
+  </div>
+
   <section class="grid" id="kpis" aria-label="Headline numbers"></section>
 
   <section class="section" id="reach">
     <h2>1. Reach: are we enrolling the people we promised?</h2>
-    <p class="note">Enrollments to date compared with each program's target (all five sites combined), and enrollments per quarter.</p>
+    <p class="note">Enrollments in each period compared with the target for the same months (targets cover Jan 2024 – Dec 2026 and are pro-rated by month).</p>
+    <p class="applies">Filters applied: program, state, cohort, both periods. Targets are set per site, not per cohort.</p>
     <div class="two">
-      <div class="card"><div class="chart"><canvas id="reachTarget" aria-label="Enrolled versus target by program"></canvas></div></div>
-      <div class="card"><div class="chart"><canvas id="reachTrend" aria-label="Enrollments per quarter by program"></canvas></div></div>
+      <div class="card"><div class="chart"><canvas id="reachTarget" aria-label="Enrollments by program, main vs comparison vs target"></canvas></div></div>
+      <div class="card"><div class="chart"><canvas id="reachTrend" aria-label="Monthly enrollments, main vs comparison"></canvas></div></div>
     </div>
     <details><summary>Show the numbers by site</summary><div class="scroll"><table id="reachTable"></table></div></details>
   </section>
 
   <section class="section" id="outcomes">
     <h2>2. Outcomes: do participants' survey scores improve?</h2>
-    <p class="note">Average change from pre to post survey (1–5 scale) for people who completed both, by cohort.
+    <p class="note">Average change from pre to post survey (1–5 scale) for people who completed both, grouped by month of enrollment.
       This is a change in scores, not proof of program impact: there is no comparison group.</p>
+    <p class="applies">Filters applied: program, state, cohort, both periods.</p>
     <div class="two">
-      <div class="card"><div class="chart"><canvas id="outcomeChange" aria-label="Average score change by program and cohort"></canvas></div></div>
-      <div class="card"><div class="chart"><canvas id="outcomeDropout" aria-label="Dropout rate by program and cohort"></canvas></div></div>
+      <div class="card"><div class="chart"><canvas id="outcomeChange" aria-label="Average score change by cohort, main vs comparison"></canvas></div></div>
+      <div class="card"><div class="chart"><canvas id="outcomeDropout" aria-label="Dropout rate by cohort, main vs comparison"></canvas></div></div>
     </div>
     <details><summary>Show the numbers</summary><div class="scroll"><table id="outcomeTable"></table></div></details>
   </section>
 
   <section class="section" id="grants">
-    <h2>3. Grant performance: are active grants on pace?</h2>
-    <p class="note">Share of the grant period used, budget spent and deliverables completed. Flagged when spending or delivery is more than 15 points off the time used.</p>
+    <h2>3. Grant performance: are grants on pace?</h2>
+    <p class="note">Grants active at any point in the main period. Share of the grant period used, budget spent and deliverables completed, as of today.
+      Flagged when spending or delivery is more than 15 points off the time used.</p>
+    <p class="applies">Filters applied: program, main period. No comparison yet: grant progress is stored as today's snapshot, not monthly history.</p>
     <div class="card scroll"><table id="grantTable"></table></div>
   </section>
 
   <section class="section" id="need">
     <h2>4. Need context: how tight is the job market at each site?</h2>
-    <p class="note">Monthly unemployment rate (seasonally adjusted, BLS) for each site state, with the US rate for comparison.</p>
-    <div class="card"><div class="chart" style="height:320px"><canvas id="needTrend" aria-label="Unemployment rate by state over time"></canvas></div></div>
+    <p class="note">Monthly unemployment rate (seasonally adjusted, BLS) in the main period, with the US rate for comparison, and each state's average in both periods.</p>
+    <p class="applies">Filters applied: state, both periods. Unemployment can't be split by program or cohort.</p>
+    <div class="card"><div class="chart" style="height:320px"><canvas id="needTrend" aria-label="Unemployment rate by state in the main period"></canvas></div></div>
     <div class="card scroll"><table id="needTable"></table></div>
   </section>
 
   <section class="section" id="quality">
     <h2>Data health</h2>
     <p class="note">Today's automated data-quality checks. Problems are reported, not hidden.</p>
+    <p class="applies">Not filtered: always today's results for the whole pipeline.</p>
     <div class="card scroll"><table id="qaTable"></table></div>
   </section>
 
@@ -113,11 +155,22 @@
 
 <script>
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const SERIES = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6"].map(css);
-const PROGRAM_COLOR = { "Digital Skills": SERIES[0], "Job Readiness": SERIES[1], "Career Coaching": SERIES[2] };
-const COHORT_COLOR = { "Daytime": SERIES[0], "Evening": SERIES[1] };
-const pct = (x) => x == null ? "–" : Math.round(x * 100) + "%";
-const fmt = (x, d = 0) => x == null ? "–" : Number(x).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const C = { main: css("--s1"), comp: css("--s2"), target: css("--axis"), us: css("--us") };
+const STATE_COLORS = ["--s1", "--s2", "--s3", "--s4", "--s5"].map(css);
+const PROGRAMS = ["Digital Skills", "Job Readiness", "Career Coaching"];
+const STATES = ["CA", "MI", "AZ", "GA", "SD"];
+const COHORTS = ["Daytime", "Evening"];
+const TARGET_MONTHS = 36; // site targets cover Jan 2024 - Dec 2026
+const FIRST_MONTH = "2023-01";
+
+const pct = (x) => x == null || !isFinite(x) ? "–" : Math.round(x * 100) + "%";
+const fmt = (x, d = 0) => x == null || !isFinite(x) ? "–" : Number(x).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const signed = (x, d = 2) => { if (x == null || !isFinite(x)) return "–"; const r = Number(x.toFixed(d)) || 0; return (r > 0 ? "+" : "") + fmt(r, d); };
+const ym = (d) => d.slice(0, 7);
+const addMonths = (m, n) => { const [y, mo] = m.split("-").map(Number); const t = y * 12 + (mo - 1) + n; return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, "0")}`; };
+const monthsBetween = (a, b) => { const out = []; for (let m = a; m <= b; m = addMonths(m, 1)) out.push(m); return out; };
+const label = (m) => new Date(m + "-01T00:00:00").toLocaleString("en-US", { month: "short", year: "numeric" });
+const inRange = (d, r) => r && ym(d) >= r[0] && ym(d) <= r[1];
 
 Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
 Chart.defaults.color = css("--ink-2");
@@ -125,172 +178,183 @@ Chart.defaults.borderColor = css("--grid");
 Chart.defaults.plugins.legend.labels.boxWidth = 12;
 Chart.defaults.maintainAspectRatio = false;
 
-async function load(name) {
-  const res = await fetch(`data/${name}.json`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`Could not load ${name}.json`);
-  return res.json();
-}
-
-function el(tag, text, cls) {
-  const e = document.createElement(tag);
-  if (text != null) e.textContent = text;
-  if (cls) e.className = cls;
-  return e;
-}
-
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function options(select, values, labels) { select.replaceChildren(...values.map((v, i) => { const o = el("option", labels ? labels[i] : v); o.value = v; return o; })); }
+function chip(color, text, symbol) { const s = el("span", null, "chip"); const d = el("span", null, "dot"); d.style.background = color; s.append(d, document.createTextNode(`${symbol} ${text}`)); return s; }
 function table(id, headers, rows) {
-  const t = document.getElementById(id);
-  t.replaceChildren();
-  const tr = el("tr");
-  headers.forEach(([label, num]) => tr.append(el("th", label, num ? "num" : "")));
-  t.append(tr);
-  rows.forEach((cells) => {
-    const r = el("tr");
-    cells.forEach((c, i) => {
-      const td = el("td", null, headers[i][1] ? "num" : "");
-      if (c instanceof Node) td.append(c); else td.textContent = c;
-      r.append(td);
-    });
-    t.append(r);
-  });
+  const t = document.getElementById(id); t.replaceChildren();
+  const tr = el("tr"); headers.forEach(([h, num]) => tr.append(el("th", h, num ? "num" : ""))); t.append(tr);
+  if (!rows.length) { const r = el("tr"); const td = el("td", "No data for these filters.", "empty"); td.colSpan = headers.length; r.append(td); t.append(r); return; }
+  rows.forEach((cells) => { const r = el("tr"); cells.forEach((c, i) => { const td = el("td", null, headers[i][1] ? "num" : ""); if (c instanceof Node) td.append(c); else td.textContent = c; r.append(td); }); t.append(r); });
 }
+async function load(name) { const res = await fetch(`data/${name}.json`, { cache: "no-store" }); if (!res.ok) throw new Error(`Could not load ${name}.json`); return res.json(); }
 
-function chip(color, label, symbol) {
-  const s = el("span", null, "chip");
-  const d = el("span", null, "dot"); d.style.background = color;
-  s.append(d, document.createTextNode(`${symbol} ${label}`));
-  return s;
-}
-
-function kpi(label, value, context) {
-  const c = el("div", null, "card kpi");
-  c.append(el("div", label, "label"), el("div", value, "value"), el("div", context, "context"));
-  document.getElementById("kpis").append(c);
-}
-
-const latestBy = (rows, key, dateField) => {
-  const m = new Map();
-  rows.forEach((r) => { const k = r[key]; if (!m.has(k) || r[dateField] > m.get(k)[dateField]) m.set(k, r); });
-  return m;
-};
+const charts = {};
+function draw(id, config) { if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), config); }
 
 (async function main() {
-  const [meta, reach, outcomes, grants, need, qa] = await Promise.all(
-    ["meta", "reach", "outcomes", "grants", "need_context", "qa"].map(load));
+  const [meta, sites, reach, outcomes, grants, need, qa] = await Promise.all(
+    ["meta", "sites", "reach", "outcomes", "grants", "need_context", "qa"].map(load));
   document.getElementById("updated").textContent = `Data refreshed ${new Date(meta.generated_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}.`;
+  document.getElementById("sw-main").style.background = C.main;
+  document.getElementById("sw-comp").style.background = C.comp;
 
-  // ---- Reach ----
-  const site = latestBy(reach, "site_name", "enrollment_month");
-  const programs = ["Digital Skills", "Job Readiness", "Career Coaching"];
-  const byProgram = programs.map((p) => {
-    const sites = [...site.values()].filter((s) => s.program === p);
-    return { program: p, enrolled: sites.reduce((a, s) => a + s.cumulative_enrollments, 0),
-             target: sites.reduce((a, s) => a + s.enrollment_target, 0) };
-  });
-  const totEnrolled = byProgram.reduce((a, p) => a + p.enrolled, 0);
-  const totTarget = byProgram.reduce((a, p) => a + p.target, 0);
+  const lastMonth = ym(meta.generated_at);
+  const allMonths = monthsBetween(FIRST_MONTH, lastMonth);
+  const $ = (id) => document.getElementById(id);
+  options($("f-program"), ["all", ...PROGRAMS], ["All programs", ...PROGRAMS]);
+  options($("f-state"), ["all", ...STATES], ["All states", ...STATES]);
+  options($("f-cohort"), ["all", ...COHORTS], ["All cohorts", ...COHORTS]);
+  ["f-main-start", "f-main-end", "f-comp-start", "f-comp-end"].forEach((id) => options($(id), allMonths, allMonths.map(label)));
 
-  new Chart(document.getElementById("reachTarget"), {
-    type: "bar",
-    data: { labels: programs, datasets: [
-      { label: "Enrolled to date", data: byProgram.map((p) => p.enrolled), backgroundColor: SERIES[0], borderRadius: 4, maxBarThickness: 28 },
-      { label: "Target", data: byProgram.map((p) => p.target), backgroundColor: css("--axis"), borderRadius: 4, maxBarThickness: 28 } ] },
-    options: { indexAxis: "y", plugins: { title: { display: true, text: "Enrolled vs target", align: "start" },
-      tooltip: { callbacks: { afterBody: (items) => { const p = byProgram[items[0].dataIndex]; return `${pct(p.enrolled / p.target)} of target`; } } } },
-      scales: { x: { beginAtZero: true, grid: { color: css("--grid") } }, y: { grid: { display: false } } } }
-  });
+  function setDefaults() {
+    $("f-program").value = "all"; $("f-state").value = "all"; $("f-cohort").value = "all";
+    $("f-main-end").value = lastMonth; $("f-main-start").value = addMonths(lastMonth, -11);
+    $("f-comp-mode").value = "previous";
+  }
 
-  const quarter = (d) => `${d.slice(0, 4)} Q${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
-  const quarters = [...new Set(reach.map((r) => quarter(r.enrollment_month)))].sort();
-  new Chart(document.getElementById("reachTrend"), {
-    type: "line",
-    data: { labels: quarters, datasets: programs.map((p) => ({
-      label: p, borderColor: PROGRAM_COLOR[p], backgroundColor: PROGRAM_COLOR[p], borderWidth: 2, pointRadius: 3, tension: 0.2,
-      data: quarters.map((q) => reach.filter((r) => r.program === p && quarter(r.enrollment_month) === q).reduce((a, r) => a + r.enrollments, 0)) })) },
-    options: { interaction: { mode: "index", intersect: false },
-      plugins: { title: { display: true, text: "Enrollments per quarter", align: "start" } },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } } }
-  });
+  function readFilters() {
+    let ms = $("f-main-start").value, me = $("f-main-end").value;
+    if (ms > me) [ms, me] = [me, ms];
+    const len = monthsBetween(ms, me).length, mode = $("f-comp-mode").value;
+    let comp = null;
+    if (mode === "previous") comp = [addMonths(ms, -len), addMonths(ms, -1)];
+    if (mode === "lastyear") comp = [addMonths(ms, -12), addMonths(me, -12)];
+    if (mode === "custom") { comp = [$("f-comp-start").value, $("f-comp-end").value]; if (comp[0] > comp[1]) comp.reverse(); }
+    if (comp && mode !== "custom") { $("f-comp-start").value = comp[0] < FIRST_MONTH ? FIRST_MONTH : comp[0]; $("f-comp-end").value = comp[1] < FIRST_MONTH ? FIRST_MONTH : comp[1]; }
+    $("f-comp-start").disabled = $("f-comp-end").disabled = mode !== "custom";
+    $("comp-range").style.display = mode === "none" ? "none" : "";
+    return { program: $("f-program").value, state: $("f-state").value, cohort: $("f-cohort").value, main: [ms, me], comp };
+  }
 
-  table("reachTable", [["Site"], ["Enrolled", 1], ["Target", 1], ["% of target", 1]],
-    [...site.values()].sort((a, b) => a.site_name.localeCompare(b.site_name))
-      .map((s) => [s.site_name, fmt(s.cumulative_enrollments), fmt(s.enrollment_target), pct(s.cumulative_enrollments / s.enrollment_target)]));
+  const dimOk = (r, f, useCohort = true) => (f.program === "all" || r.program === f.program) &&
+    (f.state === "all" || r.state === f.state) && (!useCohort || f.cohort === "all" || r.cohort === f.cohort);
 
-  // ---- Outcomes ----
-  const cohorts = ["Daytime", "Evening"];
-  const agg = (p, c) => {
-    const rows = outcomes.filter((r) => r.program === p && r.cohort === c);
-    const n = rows.reduce((a, r) => a + (r.participants_with_pre_and_post || 0), 0);
-    const change = n ? rows.reduce((a, r) => a + (r.avg_score_change || 0) * (r.participants_with_pre_and_post || 0), 0) / n : null;
-    const completed = rows.reduce((a, r) => a + r.completed, 0), dropped = rows.reduce((a, r) => a + r.dropped, 0);
-    return { n, change, dropout: completed + dropped ? dropped / (completed + dropped) : null };
-  };
-  const outcomeChart = (id, title, field, isPct) => new Chart(document.getElementById(id), {
-    type: "bar",
-    data: { labels: programs, datasets: cohorts.map((c) => ({ label: c, backgroundColor: COHORT_COLOR[c], borderRadius: 4, maxBarThickness: 28,
-      data: programs.map((p) => { const v = agg(p, c)[field]; return v == null ? null : isPct ? Math.round(v * 1000) / 10 : Math.round(v * 100) / 100; }) })) },
-    options: { plugins: { title: { display: true, text: title, align: "start" },
-      tooltip: { callbacks: { label: (i) => `${i.dataset.label}: ${i.formattedValue}${isPct ? "%" : " points"}` } } },
-      scales: { y: { beginAtZero: true, ticks: { callback: (v) => isPct ? v + "%" : v } }, x: { grid: { display: false } } } }
-  });
-  outcomeChart("outcomeChange", "Average score change (post minus pre)", "change", false);
-  outcomeChart("outcomeDropout", "Dropout rate (of finished enrollments)", "dropout", true);
-  table("outcomeTable", [["Program"], ["Cohort"], ["People with pre+post", 1], ["Avg change", 1], ["Dropout rate", 1]],
-    programs.flatMap((p) => cohorts.map((c) => { const a = agg(p, c); return [p, c, fmt(a.n), a.change == null ? "–" : (a.change >= 0 ? "+" : "") + fmt(a.change, 2), pct(a.dropout)]; })));
+  function render() {
+    const f = readFilters();
+    const periods = [["Main", f.main, C.main], ...(f.comp ? [["Comparison", f.comp, C.comp]] : [])];
+    const periodText = (r) => `${label(r[0])} – ${label(r[1])}`;
 
-  // ---- Grants ----
-  const active = grants.filter((g) => g.spend_status !== "Closed");
-  const statusChip = (s) => ({ "On pace": chip(css("--good"), s, "✓"), "On track": chip(css("--good"), s, "✓"),
-    "Overspending": chip(css("--critical"), s, "▲"), "Underspending": chip(css("--warning"), s, "▼"),
-    "Behind": chip(css("--critical"), s, "!") }[s] || el("span", s));
-  table("grantTable", [["Grant"], ["Program"], ["Amount", 1], ["Time used", 1], ["Spent", 1], ["Deliverables", 1], ["Spending"], ["Delivery"]],
-    active.map((g) => [g.grant_name, g.program, "$" + fmt(g.amount), pct(g.pct_time_elapsed), pct(g.pct_spent), pct(g.pct_deliverables),
-      statusChip(g.spend_status), statusChip(g.deliverables_status)]));
+    // ---- Reach ----
+    const programs = f.program === "all" ? PROGRAMS : [f.program];
+    const selSites = sites.filter((s) => dimOk(s, f, false));
+    const targetFor = (prog, range) => selSites.filter((s) => s.program === prog)
+      .reduce((a, s) => a + s.enrollment_target, 0) * monthsBetween(range[0], range[1]).filter((m) => m >= "2024-01" && m <= "2026-12").length / TARGET_MONTHS;
+    const enrolledFor = (prog, range) => reach.filter((r) => r.program === prog && dimOk(r, f) && inRange(r.enrollment_month, range))
+      .reduce((a, r) => a + r.enrollments, 0);
+    draw("reachTarget", { type: "bar",
+      data: { labels: programs, datasets: [
+        ...periods.map(([name, range, color]) => ({ label: `${name}: enrolled`, backgroundColor: color, borderRadius: 4, maxBarThickness: 22,
+          data: programs.map((p) => enrolledFor(p, range)) })),
+        ...(f.cohort === "all" ? [{ label: "Main: target", backgroundColor: C.target, borderRadius: 4, maxBarThickness: 22,
+          data: programs.map((p) => Math.round(targetFor(p, f.main) * 10) / 10) }] : []) ] },
+      options: { indexAxis: "y", plugins: { title: { display: true, text: "Enrolled vs target", align: "start" } },
+        scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false } } } } });
 
-  // ---- Need context ----
-  const states = ["CA", "MI", "AZ", "GA", "SD"];
-  const months = [...new Set(need.map((r) => r.period_date))].sort();
-  const series = states.map((s, i) => ({ label: s, borderColor: SERIES[i], backgroundColor: SERIES[i], borderWidth: 2, pointRadius: 0, tension: 0.2,
-    data: months.map((m) => (need.find((r) => r.state === s && r.period_date === m) || {}).unemployment_rate ?? null) }));
-  series.push({ label: "US", borderColor: css("--us"), backgroundColor: css("--us"), borderDash: [6, 4], borderWidth: 2, pointRadius: 0,
-    data: months.map((m) => (need.find((r) => r.period_date === m) || {}).us_unemployment_rate ?? null) });
-  new Chart(document.getElementById("needTrend"), {
-    type: "line", data: { labels: months.map((m) => m.slice(0, 7)), datasets: series },
-    options: { interaction: { mode: "index", intersect: false }, spanGaps: true,
-      plugins: { title: { display: true, text: "Unemployment rate (%)", align: "start" },
-        tooltip: { callbacks: { label: (i) => `${i.dataset.label}: ${i.formattedValue}%` } } },
-      scales: { y: { ticks: { callback: (v) => v + "%" } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } } }
-  });
-  const lastMonth = months[months.length - 1];
-  const yearAgo = months.filter((m) => m <= lastMonth).slice(-12)[0];
-  table("needTable", [["State"], ["Latest rate", 1], ["vs US", 1], ["Our enrollments, last 12 months", 1], ["Federal WIOA $ per resident", 1]],
-    states.map((s) => {
-      const rows = need.filter((r) => r.state === s);
-      const last = rows.find((r) => r.period_date === lastMonth) || {};
-      const enr = rows.filter((r) => r.period_date >= yearAgo).reduce((a, r) => a + r.enrollments, 0);
-      const fed = rows.filter((r) => r.federal_wioa_per_capita != null).sort((a, b) => b.period_date.localeCompare(a.period_date))[0];
-      return [s, fmt(last.unemployment_rate, 1) + "%", (last.gap_vs_us > 0 ? "+" : "") + fmt(last.gap_vs_us, 1) + " pts", fmt(enr),
-        fed ? "$" + fmt(fed.federal_wioa_per_capita, 2) : "–"];
-    }));
+    const mainMonths = monthsBetween(f.main[0], f.main[1]);
+    const monthly = (range) => monthsBetween(range[0], range[1]).map((m) =>
+      reach.filter((r) => dimOk(r, f) && ym(r.enrollment_month) === m).reduce((a, r) => a + r.enrollments, 0));
+    const mainSeries = monthly(f.main), compMonths = f.comp ? monthsBetween(f.comp[0], f.comp[1]) : [];
+    const compSeries = f.comp ? monthly(f.comp) : [];
+    draw("reachTrend", { type: "line",
+      data: { labels: mainMonths.map(label), datasets: [
+        { label: "Main", data: mainSeries, borderColor: C.main, backgroundColor: C.main, borderWidth: 2, pointRadius: 3, tension: 0.2 },
+        ...(f.comp ? [{ label: "Comparison", data: compSeries.slice(0, mainMonths.length), borderColor: C.comp, backgroundColor: C.comp, borderWidth: 2, pointRadius: 3, tension: 0.2 }] : []) ] },
+      options: { interaction: { mode: "index", intersect: false },
+        plugins: { title: { display: true, text: "Enrollments per month (comparison aligned by position)", align: "start" },
+          tooltip: { callbacks: { title: (items) => items.map((i) => i.dataset.label === "Main" ? mainMonths[i.dataIndex] : compMonths[i.dataIndex]).filter(Boolean).map(label).join(" vs ") } } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } } } });
 
-  // ---- Data health ----
-  const fails = qa.filter((q) => q.status === "FAIL");
-  table("qaTable", [["Status"], ["Check"], ["What it means"], ["Rows affected", 1]],
-    qa.map((q) => [q.status === "FAIL" ? chip(css("--critical"), "Fail", "✕") : chip(css("--good"), "Pass", "✓"),
-      q.check_name.replaceAll("_", " "), q.description, fmt(q.failing_rows)]));
+    table("reachTable", [["Site"], ["Main enrolled", 1], ["Main target", 1], ["% of target", 1], ["Comparison enrolled", 1], ["Change", 1]],
+      selSites.map((s) => {
+        const sum = (range) => reach.filter((r) => r.site_name === s.site_name && (f.cohort === "all" || r.cohort === f.cohort) && inRange(r.enrollment_month, range)).reduce((a, r) => a + r.enrollments, 0);
+        const m = sum(f.main), c = f.comp ? sum(f.comp) : null;
+        const t = s.enrollment_target * monthsBetween(f.main[0], f.main[1]).filter((x) => x >= "2024-01" && x <= "2026-12").length / TARGET_MONTHS;
+        return [s.site_name, fmt(m), f.cohort === "all" ? fmt(t, 1) : "–", f.cohort === "all" && t ? pct(m / t) : "–",
+          c == null ? "–" : fmt(c), c == null || !c ? "–" : signed((m - c) / c * 100, 0) + "%"];
+      }));
 
-  // ---- KPIs ----
-  const all = programs.flatMap((p) => cohorts.map((c) => agg(p, c)));
-  const nAll = all.reduce((a, x) => a + x.n, 0);
-  const avgChange = all.reduce((a, x) => a + (x.change || 0) * x.n, 0) / nAll;
-  const flagged = active.filter((g) => g.spend_status !== "On pace" || g.deliverables_status !== "On track").length;
-  kpi("Enrolled to date", fmt(totEnrolled), `${pct(totEnrolled / totTarget)} of the ${fmt(totTarget)} target`);
-  kpi("Average survey score change", (avgChange >= 0 ? "+" : "") + fmt(avgChange, 2), `points on a 1–5 scale, ${fmt(nAll)} participants`);
-  kpi("Active grants needing attention", `${flagged} of ${active.length}`, "spending or delivery off pace");
-  kpi("Data-quality checks failing", `${fails.length} of ${qa.length}`, "see Data health below");
+    // ---- Outcomes ----
+    const cohorts = f.cohort === "all" ? COHORTS : [f.cohort];
+    const outAgg = (range, cohort) => {
+      const rows = outcomes.filter((r) => dimOk(r, f) && (!cohort || r.cohort === cohort) && inRange(r.enrollment_month, range));
+      const n = rows.reduce((a, r) => a + r.participants_with_pre_and_post, 0);
+      const done = rows.reduce((a, r) => a + r.completed + r.dropped, 0), dropped = rows.reduce((a, r) => a + r.dropped, 0);
+      return { n, change: n ? rows.reduce((a, r) => a + (r.sum_score_change || 0), 0) / n : null, dropout: done ? dropped / done : null, enrollments: rows.reduce((a, r) => a + r.enrollments, 0) };
+    };
+    const outChart = (id, title, key, isPct) => draw(id, { type: "bar",
+      data: { labels: cohorts, datasets: periods.map(([name, range, color]) => ({ label: name, backgroundColor: color, borderRadius: 4, maxBarThickness: 28,
+        data: cohorts.map((c) => { const v = outAgg(range, c)[key]; return v == null ? null : isPct ? Math.round(v * 1000) / 10 : Math.round(v * 100) / 100; }) })) },
+      options: { plugins: { title: { display: true, text: title, align: "start" },
+        tooltip: { callbacks: { label: (i) => `${i.dataset.label}: ${i.formattedValue}${isPct ? "%" : " points"}` } } },
+        scales: { y: { beginAtZero: true, ticks: { callback: (v) => isPct ? v + "%" : v } }, x: { grid: { display: false } } } } });
+    outChart("outcomeChange", "Average score change (post minus pre)", "change", false);
+    outChart("outcomeDropout", "Dropout rate (of finished enrollments)", "dropout", true);
+    table("outcomeTable", [["Cohort"], ["Period"], ["People with pre+post", 1], ["Avg change", 1], ["Dropout rate", 1]],
+      cohorts.flatMap((c) => periods.map(([name, range]) => { const a = outAgg(range, c); return [c, `${name} (${periodText(range)})`, fmt(a.n), signed(a.change), pct(a.dropout)]; })));
+
+    // ---- Grants ----
+    const active = grants.filter((g) => (f.program === "all" || g.program === f.program) &&
+      ym(g.start_date) <= f.main[1] && ym(g.end_date) >= f.main[0]);
+    const statusChip = (s) => ({ "On pace": chip(css("--good"), s, "✓"), "On track": chip(css("--good"), s, "✓"), "Closed": chip(css("--axis"), s, "■"),
+      "Overspending": chip(css("--critical"), s, "▲"), "Underspending": chip(css("--warning"), s, "▼"), "Behind": chip(css("--critical"), s, "!") }[s] || el("span", s));
+    table("grantTable", [["Grant"], ["Program"], ["Amount", 1], ["Time used", 1], ["Spent", 1], ["Deliverables", 1], ["Spending"], ["Delivery"]],
+      active.map((g) => [g.grant_name, g.program, "$" + fmt(g.amount), pct(g.pct_time_elapsed), pct(g.pct_spent), pct(g.pct_deliverables), statusChip(g.spend_status), statusChip(g.deliverables_status)]));
+
+    // ---- Need context ----
+    const states = f.state === "all" ? STATES : [f.state];
+    const rate = (s, m) => (need.find((r) => r.state === s && ym(r.period_date) === m) || {}).unemployment_rate ?? null;
+    const usRate = (m) => (need.find((r) => ym(r.period_date) === m) || {}).us_unemployment_rate ?? null;
+    draw("needTrend", { type: "line",
+      data: { labels: mainMonths.map(label), datasets: [
+        ...states.map((s) => ({ label: s, data: mainMonths.map((m) => rate(s, m)), borderColor: STATE_COLORS[STATES.indexOf(s)], backgroundColor: STATE_COLORS[STATES.indexOf(s)], borderWidth: 2, pointRadius: 0, tension: 0.2 })),
+        { label: "US", data: mainMonths.map(usRate), borderColor: C.us, backgroundColor: C.us, borderDash: [6, 4], borderWidth: 2, pointRadius: 0 } ] },
+      options: { interaction: { mode: "index", intersect: false }, spanGaps: true,
+        plugins: { title: { display: true, text: "Unemployment rate (%), main period", align: "start" }, tooltip: { callbacks: { label: (i) => `${i.dataset.label}: ${i.formattedValue}%` } } },
+        scales: { y: { ticks: { callback: (v) => v + "%" } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } } } });
+    const avgRate = (s, range) => { const v = monthsBetween(range[0], range[1]).map((m) => s === "US" ? usRate(m) : rate(s, m)).filter((x) => x != null); return v.length ? v.reduce((a, x) => a + x, 0) / v.length : null; };
+    table("needTable", [["State"], ["Avg rate, main", 1], ["Avg rate, comparison", 1], ["Change", 1], ["Federal WIOA $ per resident (latest)", 1]],
+      [...states, "US"].map((s) => {
+        const m = avgRate(s, f.main), c = f.comp ? avgRate(s, f.comp) : null;
+        const fed = s === "US" ? null : need.filter((r) => r.state === s && r.federal_wioa_per_capita != null).sort((a, b) => b.period_date.localeCompare(a.period_date))[0];
+        return [s, m == null ? "–" : fmt(m, 1) + "%", c == null ? "–" : fmt(c, 1) + "%", m == null || c == null ? "–" : signed(m - c, 1) + " pts", fed ? "$" + fmt(fed.federal_wioa_per_capita, 2) : "–"];
+      }));
+
+    // ---- Data health ----
+    const fails = qa.filter((q) => q.status === "FAIL");
+    table("qaTable", [["Status"], ["Check"], ["What it means"], ["Rows affected", 1]],
+      qa.map((q) => [q.status === "FAIL" ? chip(css("--critical"), "Fail", "✕") : chip(css("--good"), "Pass", "✓"), q.check_name.replaceAll("_", " "), q.description, fmt(q.failing_rows)]));
+
+    // ---- KPIs: main vs comparison ----
+    const kpis = $("kpis"); kpis.replaceChildren();
+    const card = (title, main, comp, show, deltaText, note) => {
+      const c = el("div", null, "card kpi");
+      c.append(el("div", title, "label"), el("div", show(main), "value"),
+        el("div", f.comp ? `${deltaText(main, comp)} vs ${show(comp)} in comparison` : "No comparison selected", "context"));
+      if (note) c.append(el("div", note, "context"));
+      kpis.append(c);
+    };
+    const arrow = (d, digits, unit = "") => { if (d == null || !isFinite(d)) return "–"; d = Number(d.toFixed(digits)) || 0; return `${d > 0 ? "▲" : d < 0 ? "▼" : "■"} ${fmt(Math.abs(d), digits)}${unit}`; };
+    const enr = (r) => r ? programs.reduce((a, p) => a + enrolledFor(p, r), 0) : null;
+    const tgt = programs.reduce((a, p) => a + targetFor(p, f.main), 0);
+    card("Enrollments", enr(f.main), enr(f.comp), (v) => fmt(v), (m, c) => c ? arrow((m - c) / c * 100, 0, "%") : "–",
+      f.cohort === "all" && tgt ? `${pct(enr(f.main) / tgt)} of the pro-rated target (${fmt(tgt, 0)})` : null);
+    const oMain = outAgg(f.main), oComp = f.comp ? outAgg(f.comp) : {};
+    card("Average survey score change", oMain.change, oComp.change, (v) => signed(v), (m, c) => m == null || c == null ? "–" : arrow(m - c, 2, " pts"), `${fmt(oMain.n)} participants with pre and post surveys`);
+    card("Dropout rate", oMain.dropout, oComp.dropout, pct, (m, c) => m == null || c == null ? "–" : arrow((m - c) * 100, 0, " pts"));
+    const stateAvg = (r) => { if (!r) return null; const v = states.map((s) => avgRate(s, r)).filter((x) => x != null); return v.length ? v.reduce((a, x) => a + x, 0) / v.length : null; };
+    card(f.state === "all" ? "Avg unemployment, site states" : `Avg unemployment, ${f.state}`, stateAvg(f.main), stateAvg(f.comp), (v) => v == null ? "–" : fmt(v, 1) + "%", (m, c) => m == null || c == null ? "–" : arrow(m - c, 1, " pts"));
+    const q = el("div", null, "card kpi");
+    q.append(el("div", "Data-quality checks failing", "label"), el("div", `${fails.length} of ${qa.length}`, "value"), el("div", "today · see Data health below", "context"));
+    kpis.append(q);
+  }
+
+  setDefaults();
+  $("filters").addEventListener("change", render);
+  $("reset").addEventListener("click", () => { setDefaults(); render(); });
+  render();
 })().catch((err) => {
-  const b = document.getElementById("banner");
-  b.append(el("div", `The data could not be loaded (${err.message}).`));
+  document.getElementById("banner").append(el("div", `The data could not be loaded (${err.message}).`));
 });
 </script>
 </body>
