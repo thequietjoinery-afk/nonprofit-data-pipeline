@@ -31,7 +31,10 @@ jobs:
         with:
           node-version: "22"
       - run: pip install -r generator/requirements.txt
-
+      
+      - name: 0. Generate today's synthetic activity
+        working-directory: generator
+        run: python daily_activity.py
       - name: 1. Ingest Salesforce
         working-directory: ingest
         run: python ingest_salesforce.py
