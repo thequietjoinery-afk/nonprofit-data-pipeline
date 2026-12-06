@@ -1,0 +1,66 @@
+[
+ {
+  "check_name": "enrollments_missing_date",
+  "category": "completeness",
+  "description": "Enrollment has no enrollment date",
+  "failing_rows": 8,
+  "status": "FAIL",
+  "checked_at": "2026-12-06 05:12:18.016812+00:00"
+ },
+ {
+  "check_name": "orphan_survey_responses",
+  "category": "integrity",
+  "description": "Survey response for a participant not in the CRM",
+  "failing_rows": 5,
+  "status": "FAIL",
+  "checked_at": "2026-12-06 05:12:18.016812+00:00"
+ },
+ {
+  "check_name": "duplicate_participants",
+  "category": "uniqueness",
+  "description": "Same email on more than one participant",
+  "failing_rows": 5,
+  "status": "FAIL",
+  "checked_at": "2026-12-06 05:12:18.016812+00:00"
+ },
+ {
+  "check_name": "stale_unemployment_data",
+  "category": "freshness",
+  "description": "Latest BLS month is more than 100 days old",
+  "failing_rows": 0,
+  "status": "PASS",
+  "checked_at": "2026-12-06 05:12:18.016812+00:00"
+ },
+ {
+  "check_name": "invalid_grant_spending",
+  "category": "validity",
+  "description": "Grant spending is negative or above the award",
+  "failing_rows": 0,
+  "status": "PASS",
+  "checked_at": "2026-12-06 05:12:18.016812+00:00"
+ },
+ {
+  "check_name": "enrollment_date_in_future",
+  "category": "validity",
+  "description": "Enrollment date is after today",
+  "failing_rows": 0,
+  "status": "PASS",
+  "checked_at": "2026-12-06 05:12:18.016812+00:00"
+ },
+ {
+  "check_name": "post_survey_without_pre",
+  "category": "integrity",
+  "description": "Post survey with no matching pre survey",
+  "failing_rows": 0,
+  "status": "PASS",
+  "checked_at": "2026-12-06 05:12:18.016812+00:00"
+ },
+ {
+  "check_name": "stale_survey_data",
+  "category": "freshness",
+  "description": "No new survey responses in more than 7 days",
+  "failing_rows": 0,
+  "status": "PASS",
+  "checked_at": "2026-12-06 05:12:18.016812+00:00"
+ }
+]
