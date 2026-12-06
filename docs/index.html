@@ -33,6 +33,7 @@
   .applies { color: var(--ink-2); font-size: 12px; margin: 2px 0 0; }
   .banner { background: var(--banner-bg); color: var(--banner-ink); border-radius: 10px;
             padding: 10px 14px; margin: 16px 0 0; font-size: 14px; }
+  @media (max-width: 700px) { .filters { position: static !important; } }
   .filters { position: sticky; top: 0; z-index: 10; background: var(--page); padding: 12px 0;
              border-bottom: 1px solid var(--grid); margin-bottom: 8px; }
   .filters form { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
@@ -45,6 +46,13 @@
   .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
   button.reset { font: inherit; font-size: 13px; background: none; border: 1px solid var(--axis); color: var(--ink);
                  border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+  .tabs { display: flex; gap: 4px; margin-top: 10px; }
+  .tab { font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2); background: none; border: none;
+         border-bottom: 3px solid transparent; padding: 6px 12px; cursor: pointer; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--s1); }
+  .tab:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+  .field.off { opacity: 0.45; }
+  [role="tabpanel"][hidden] { display: none; }
   .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 16px; }
   .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; }
   .section { margin-top: 28px; }
@@ -83,7 +91,7 @@
     <form id="filters" onsubmit="return false">
       <label class="field">Program<select id="f-program"></select></label>
       <label class="field">State<select id="f-state"></select></label>
-      <label class="field">Cohort<select id="f-cohort"></select></label>
+      <label class="field" id="cohort-field">Cohort<select id="f-cohort"></select></label>
       <div class="group" aria-label="Main period">
         <span class="group-title"><span class="swatch" id="sw-main"></span>Main period</span>
         <span class="range"><select id="f-main-start" aria-label="Main period start"></select>to<select id="f-main-end" aria-label="Main period end"></select></span>
@@ -100,9 +108,14 @@
       </div>
       <button type="button" class="reset" id="reset">Reset</button>
     </form>
+    <div class="tabs" role="tablist" aria-label="Dashboard views">
+      <button class="tab" role="tab" id="tab-programs" aria-controls="panel-programs" data-tab="programs">Programs</button>
+      <button class="tab" role="tab" id="tab-funding" aria-controls="panel-funding" data-tab="funding">Funding &amp; context</button>
+    </div>
   </div>
 
-  <section class="grid" id="kpis" aria-label="Headline numbers"></section>
+  <div role="tabpanel" id="panel-programs" aria-labelledby="tab-programs">
+  <section class="grid" id="kpis" aria-label="Headline numbers, programs"></section>
 
   <section class="section" id="reach">
     <h2>1. Reach: are we enrolling the people we promised?</h2>
@@ -127,6 +140,11 @@
     <details><summary>Show the numbers</summary><div class="scroll"><table id="outcomeTable"></table></div></details>
   </section>
 
+  </div>
+
+  <div role="tabpanel" id="panel-funding" aria-labelledby="tab-funding">
+  <section class="grid" id="kpis2" aria-label="Headline numbers, funding and context"></section>
+
   <section class="section" id="grants">
     <h2>3. Grant performance: are grants on pace?</h2>
     <p class="note">Grants active at any point in the main period. Share of the grant period used, budget spent and deliverables completed, as of today.
@@ -149,6 +167,8 @@
     <p class="applies">Not filtered: always today's results for the whole pipeline.</p>
     <div class="card scroll"><table id="qaTable"></table></div>
   </section>
+
+  </div>
 
   <footer>Pipeline: Salesforce NPSP + survey + BLS + USAspending → BigQuery (raw → staging → marts with Dataform) → QA → this page, refreshed daily by GitHub Actions.</footer>
 </div>
@@ -177,6 +197,7 @@ Chart.defaults.color = css("--ink-2");
 Chart.defaults.borderColor = css("--grid");
 Chart.defaults.plugins.legend.labels.boxWidth = 12;
 Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.animation = false; // charts are rebuilt on every filter or tab change
 
 function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
 function options(select, values, labels) { select.replaceChildren(...values.map((v, i) => { const o = el("option", labels ? labels[i] : v); o.value = v; return o; })); }
@@ -326,7 +347,7 @@ function draw(id, config) { if (charts[id]) charts[id].destroy(); charts[id] = n
       qa.map((q) => [q.status === "FAIL" ? chip(css("--critical"), "Fail", "✕") : chip(css("--good"), "Pass", "✓"), q.check_name.replaceAll("_", " "), q.description, fmt(q.failing_rows)]));
 
     // ---- KPIs: main vs comparison ----
-    const kpis = $("kpis"); kpis.replaceChildren();
+    let kpis = $("kpis"); kpis.replaceChildren(); $("kpis2").replaceChildren();
     const card = (title, main, comp, show, deltaText, note) => {
       const c = el("div", null, "card kpi");
       c.append(el("div", title, "label"), el("div", show(main), "value"),
@@ -342,17 +363,49 @@ function draw(id, config) { if (charts[id]) charts[id].destroy(); charts[id] = n
     const oMain = outAgg(f.main), oComp = f.comp ? outAgg(f.comp) : {};
     card("Average survey score change", oMain.change, oComp.change, (v) => signed(v), (m, c) => m == null || c == null ? "–" : arrow(m - c, 2, " pts"), `${fmt(oMain.n)} participants with pre and post surveys`);
     card("Dropout rate", oMain.dropout, oComp.dropout, pct, (m, c) => m == null || c == null ? "–" : arrow((m - c) * 100, 0, " pts"));
+    const qaTile = (where) => { const q = el("div", null, "card kpi");
+      q.append(el("div", "Data-quality checks failing", "label"), el("div", `${fails.length} of ${qa.length}`, "value"), el("div", where, "context")); kpis.append(q); };
+    qaTile("today · details in the Funding & context tab");
+    kpis = $("kpis2");
+    const attention = active.filter((g) => ["Overspending", "Underspending"].includes(g.spend_status) || g.deliverables_status === "Behind").length;
+    const g = el("div", null, "card kpi");
+    g.append(el("div", "Grants needing attention", "label"), el("div", `${attention} of ${active.length}`, "value"), el("div", "active in the main period · today's status", "context")); kpis.append(g);
     const stateAvg = (r) => { if (!r) return null; const v = states.map((s) => avgRate(s, r)).filter((x) => x != null); return v.length ? v.reduce((a, x) => a + x, 0) / v.length : null; };
     card(f.state === "all" ? "Avg unemployment, site states" : `Avg unemployment, ${f.state}`, stateAvg(f.main), stateAvg(f.comp), (v) => v == null ? "–" : fmt(v, 1) + "%", (m, c) => m == null || c == null ? "–" : arrow(m - c, 1, " pts"));
-    const q = el("div", null, "card kpi");
-    q.append(el("div", "Data-quality checks failing", "label"), el("div", `${fails.length} of ${qa.length}`, "value"), el("div", "today · see Data health below", "context"));
-    kpis.append(q);
+    qaTile("today · see Data health below");
   }
 
+  // ---- Tabs + URL state ----
+  let tab = "programs";
+  function showTab(name, focus) {
+    tab = name;
+    document.querySelectorAll(".tab").forEach((b) => { const on = b.dataset.tab === name; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    $("panel-programs").hidden = name !== "programs"; $("panel-funding").hidden = name !== "funding";
+    $("f-cohort").disabled = name === "funding"; $("cohort-field").classList.toggle("off", name === "funding");
+    $("cohort-field").title = name === "funding" ? "Cohort doesn't apply to grants or unemployment" : "";
+  }
+  const KEYS = { program: "f-program", state: "f-state", cohort: "f-cohort", from: "f-main-start", to: "f-main-end", compare: "f-comp-mode", cfrom: "f-comp-start", cto: "f-comp-end" };
+  function saveUrl() {
+    const q = new URLSearchParams({ tab });
+    Object.entries(KEYS).forEach(([k, id]) => q.set(k, $(id).value));
+    try { history.replaceState(null, "", "?" + q); } catch (e) {}
+  }
+  function loadUrl() {
+    const q = new URLSearchParams(location.search);
+    Object.entries(KEYS).forEach(([k, id]) => { const v = q.get(k); if (v && [...$(id).options].some((o) => o.value === v)) $(id).value = v; });
+    return q.get("tab") === "funding" ? "funding" : "programs";
+  }
+  function update() { render(); saveUrl(); }
+
   setDefaults();
-  $("filters").addEventListener("change", render);
-  $("reset").addEventListener("click", () => { setDefaults(); render(); });
-  render();
+  showTab(loadUrl());
+  $("filters").addEventListener("change", update);
+  $("reset").addEventListener("click", () => { setDefaults(); update(); });
+  document.querySelectorAll(".tab").forEach((b) => {
+    b.addEventListener("click", () => { showTab(b.dataset.tab); update(); });
+    b.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { showTab(tab === "programs" ? "funding" : "programs", true); update(); } });
+  });
+  update();
 })().catch((err) => {
   document.getElementById("banner").append(el("div", `The data could not be loaded (${err.message}).`));
 });
