@@ -9,7 +9,7 @@ jobs:
   pipeline:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write        # needed to commit the dashboard data
       id-token: write
     env:
       SF_DOMAIN: ${{ vars.SF_DOMAIN }}
@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: "22"
       - run: pip install -r generator/requirements.txt
-      
+
       - name: 0. Generate today's synthetic activity
         working-directory: generator
         run: python daily_activity.py
@@ -52,7 +52,18 @@ jobs:
           echo '{"projectId":"the-quiet-joinery-portfolio","location":"US"}' > .df-credentials.json
           dataform run
 
-      - name: 5. Email QA results
+      - name: 5. Export marts for the public dashboard
+        working-directory: export
+        run: python export_marts.py
+      - name: 6. Commit dashboard data to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || git commit -m "Update dashboard data ($(date -u +%F))"
+          git push
+
+      - name: 7. Email QA results
         if: always()   # send the email even if an earlier step failed
         working-directory: qa
         run: python send_qa_email.py
