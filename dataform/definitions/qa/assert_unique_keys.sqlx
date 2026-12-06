@@ -1,0 +1,19 @@
+config {
+  type: "assertion",
+  description: "HARD rule: every staging key is unique and not null. Any row returned here fails the Dataform run."
+}
+
+SELECT 'stg_sites' AS model, site_id AS key_value, COUNT(*) AS rows_found
+FROM ${ref("stg_sites")} GROUP BY site_id HAVING COUNT(*) > 1 OR site_id IS NULL
+UNION ALL
+SELECT 'stg_enrollments', enrollment_id, COUNT(*)
+FROM ${ref("stg_enrollments")} GROUP BY enrollment_id HAVING COUNT(*) > 1 OR enrollment_id IS NULL
+UNION ALL
+SELECT 'stg_participants', participant_id, COUNT(*)
+FROM ${ref("stg_participants")} GROUP BY participant_id HAVING COUNT(*) > 1 OR participant_id IS NULL
+UNION ALL
+SELECT 'stg_grants', grant_id, COUNT(*)
+FROM ${ref("stg_grants")} GROUP BY grant_id HAVING COUNT(*) > 1 OR grant_id IS NULL
+UNION ALL
+SELECT 'stg_survey', response_id, COUNT(*)
+FROM ${ref("stg_survey")} GROUP BY response_id HAVING COUNT(*) > 1 OR response_id IS NULL
