@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfield Workforce Collective (fictional) – Program dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+    --us: #666666;
+    --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d; --good-text: #006c10;
+    --banner-bg: #fff5e0; --banner-ink: #6b4a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+      --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+      --us: #9c9c9c; --good-text: #53c556; --banner-bg: #2b2210; --banner-ink: #f5d58a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 4px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0 0 2px; }
+  .sub, .note { color: var(--ink-2); font-size: 13px; margin: 0; }
+  .banner { background: var(--banner-bg); color: var(--banner-ink); border-radius: 10px;
+            padding: 10px 14px; margin: 16px 0; font-size: 14px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; }
+  .section { margin-top: 28px; }
+  .section > .card + .card { margin-top: 16px; }
+  .kpi .label { color: var(--ink-2); font-size: 13px; }
+  .kpi .value { font-size: 30px; font-weight: 600; margin: 2px 0; }
+  .kpi .context { color: var(--ink-2); font-size: 13px; }
+  .two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 12px; }
+  .chart { position: relative; height: 280px; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+  th { text-align: left; color: var(--ink-2); font-weight: 500; border-bottom: 1px solid var(--axis); padding: 6px 8px; }
+  td { border-bottom: 1px solid var(--grid); padding: 6px 8px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; white-space: nowrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  details { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+  summary { cursor: pointer; }
+  .scroll { overflow-x: auto; }
+  a { color: var(--s1); }
+  footer { margin-top: 32px; color: var(--ink-2); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Lanternfield Workforce Collective <span style="font-weight:400">(fictional)</span></h1>
+    <p class="sub">Program dashboard · sites in CA, MI, AZ, GA, SD · built by The Quiet Joinery ·
+      <a href="https://github.com/thequietjoinery-afk/nonprofit-data-pipeline">pipeline code on GitHub</a></p>
+    <div class="banner" id="banner">Synthetic data: the organisation, participants, grants and surveys are made up.
+      Unemployment (BLS) and federal workforce grants (USAspending) are real public data.
+      <span id="updated"></span></div>
+  </header>
+
+  <section class="grid" id="kpis" aria-label="Headline numbers"></section>
+
+  <section class="section" id="reach">
+    <h2>1. Reach: are we enrolling the people we promised?</h2>
+    <p class="note">Enrollments to date compared with each program's target (all five sites combined), and enrollments per quarter.</p>
+    <div class="two">
+      <div class="card"><div class="chart"><canvas id="reachTarget" aria-label="Enrolled versus target by program"></canvas></div></div>
+      <div class="card"><div class="chart"><canvas id="reachTrend" aria-label="Enrollments per quarter by program"></canvas></div></div>
+    </div>
+    <details><summary>Show the numbers by site</summary><div class="scroll"><table id="reachTable"></table></div></details>
+  </section>
+
+  <section class="section" id="outcomes">
+    <h2>2. Outcomes: do participants' survey scores improve?</h2>
+    <p class="note">Average change from pre to post survey (1–5 scale) for people who completed both, by cohort.
+      This is a change in scores, not proof of program impact: there is no comparison group.</p>
+    <div class="two">
+      <div class="card"><div class="chart"><canvas id="outcomeChange" aria-label="Average score change by program and cohort"></canvas></div></div>
+      <div class="card"><div class="chart"><canvas id="outcomeDropout" aria-label="Dropout rate by program and cohort"></canvas></div></div>
+    </div>
+    <details><summary>Show the numbers</summary><div class="scroll"><table id="outcomeTable"></table></div></details>
+  </section>
+
+  <section class="section" id="grants">
+    <h2>3. Grant performance: are active grants on pace?</h2>
+    <p class="note">Share of the grant period used, budget spent and deliverables completed. Flagged when spending or delivery is more than 15 points off the time used.</p>
+    <div class="card scroll"><table id="grantTable"></table></div>
+  </section>
+
+  <section class="section" id="need">
+    <h2>4. Need context: how tight is the job market at each site?</h2>
+    <p class="note">Monthly unemployment rate (seasonally adjusted, BLS) for each site state, with the US rate for comparison.</p>
+    <div class="card"><div class="chart" style="height:320px"><canvas id="needTrend" aria-label="Unemployment rate by state over time"></canvas></div></div>
+    <div class="card scroll"><table id="needTable"></table></div>
+  </section>
+
+  <section class="section" id="quality">
+    <h2>Data health</h2>
+    <p class="note">Today's automated data-quality checks. Problems are reported, not hidden.</p>
+    <div class="card scroll"><table id="qaTable"></table></div>
+  </section>
+
+  <footer>Pipeline: Salesforce NPSP + survey + BLS + USAspending → BigQuery (raw → staging → marts with Dataform) → QA → this page, refreshed daily by GitHub Actions.</footer>
+</div>
+
+<script>
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const SERIES = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6"].map(css);
+const PROGRAM_COLOR = { "Digital Skills": SERIES[0], "Job Readiness": SERIES[1], "Career Coaching": SERIES[2] };
+const COHORT_COLOR = { "Daytime": SERIES[0], "Evening": SERIES[1] };
+const pct = (x) => x == null ? "–" : Math.round(x * 100) + "%";
+const fmt = (x, d = 0) => x == null ? "–" : Number(x).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+Chart.defaults.color = css("--ink-2");
+Chart.defaults.borderColor = css("--grid");
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.maintainAspectRatio = false;
+
+async function load(name) {
+  const res = await fetch(`data/${name}.json`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`Could not load ${name}.json`);
+  return res.json();
+}
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function table(id, headers, rows) {
+  const t = document.getElementById(id);
+  t.replaceChildren();
+  const tr = el("tr");
+  headers.forEach(([label, num]) => tr.append(el("th", label, num ? "num" : "")));
+  t.append(tr);
+  rows.forEach((cells) => {
+    const r = el("tr");
+    cells.forEach((c, i) => {
+      const td = el("td", null, headers[i][1] ? "num" : "");
+      if (c instanceof Node) td.append(c); else td.textContent = c;
+      r.append(td);
+    });
+    t.append(r);
+  });
+}
+
+function chip(color, label, symbol) {
+  const s = el("span", null, "chip");
+  const d = el("span", null, "dot"); d.style.background = color;
+  s.append(d, document.createTextNode(`${symbol} ${label}`));
+  return s;
+}
+
+function kpi(label, value, context) {
+  const c = el("div", null, "card kpi");
+  c.append(el("div", label, "label"), el("div", value, "value"), el("div", context, "context"));
+  document.getElementById("kpis").append(c);
+}
+
+const latestBy = (rows, key, dateField) => {
+  const m = new Map();
+  rows.forEach((r) => { const k = r[key]; if (!m.has(k) || r[dateField] > m.get(k)[dateField]) m.set(k, r); });
+  return m;
+};
+
+(async function main() {
+  const [meta, reach, outcomes, grants, need, qa] = await Promise.all(
+    ["meta", "reach", "outcomes", "grants", "need_context", "qa"].map(load));
+  document.getElementById("updated").textContent = `Data refreshed ${new Date(meta.generated_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}.`;
+
+  // ---- Reach ----
+  const site = latestBy(reach, "site_name", "enrollment_month");
+  const programs = ["Digital Skills", "Job Readiness", "Career Coaching"];
+  const byProgram = programs.map((p) => {
+    const sites = [...site.values()].filter((s) => s.program === p);
+    return { program: p, enrolled: sites.reduce((a, s) => a + s.cumulative_enrollments, 0),
+             target: sites.reduce((a, s) => a + s.enrollment_target, 0) };
+  });
+  const totEnrolled = byProgram.reduce((a, p) => a + p.enrolled, 0);
+  const totTarget = byProgram.reduce((a, p) => a + p.target, 0);
+
+  new Chart(document.getElementById("reachTarget"), {
+    type: "bar",
+    data: { labels: programs, datasets: [
+      { label: "Enrolled to date", data: byProgram.map((p) => p.enrolled), backgroundColor: SERIES[0], borderRadius: 4, maxBarThickness: 28 },
+      { label: "Target", data: byProgram.map((p) => p.target), backgroundColor: css("--axis"), borderRadius: 4, maxBarThickness: 28 } ] },
+    options: { indexAxis: "y", plugins: { title: { display: true, text: "Enrolled vs target", align: "start" },
+      tooltip: { callbacks: { afterBody: (items) => { const p = byProgram[items[0].dataIndex]; return `${pct(p.enrolled / p.target)} of target`; } } } },
+      scales: { x: { beginAtZero: true, grid: { color: css("--grid") } }, y: { grid: { display: false } } } }
+  });
+
+  const quarter = (d) => `${d.slice(0, 4)} Q${Math.floor((+d.slice(5, 7) - 1) / 3) + 1}`;
+  const quarters = [...new Set(reach.map((r) => quarter(r.enrollment_month)))].sort();
+  new Chart(document.getElementById("reachTrend"), {
+    type: "line",
+    data: { labels: quarters, datasets: programs.map((p) => ({
+      label: p, borderColor: PROGRAM_COLOR[p], backgroundColor: PROGRAM_COLOR[p], borderWidth: 2, pointRadius: 3, tension: 0.2,
+      data: quarters.map((q) => reach.filter((r) => r.program === p && quarter(r.enrollment_month) === q).reduce((a, r) => a + r.enrollments, 0)) })) },
+    options: { interaction: { mode: "index", intersect: false },
+      plugins: { title: { display: true, text: "Enrollments per quarter", align: "start" } },
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } } }
+  });
+
+  table("reachTable", [["Site"], ["Enrolled", 1], ["Target", 1], ["% of target", 1]],
+    [...site.values()].sort((a, b) => a.site_name.localeCompare(b.site_name))
+      .map((s) => [s.site_name, fmt(s.cumulative_enrollments), fmt(s.enrollment_target), pct(s.cumulative_enrollments / s.enrollment_target)]));
+
+  // ---- Outcomes ----
+  const cohorts = ["Daytime", "Evening"];
+  const agg = (p, c) => {
+    const rows = outcomes.filter((r) => r.program === p && r.cohort === c);
+    const n = rows.reduce((a, r) => a + (r.participants_with_pre_and_post || 0), 0);
+    const change = n ? rows.reduce((a, r) => a + (r.avg_score_change || 0) * (r.participants_with_pre_and_post || 0), 0) / n : null;
+    const completed = rows.reduce((a, r) => a + r.completed, 0), dropped = rows.reduce((a, r) => a + r.dropped, 0);
+    return { n, change, dropout: completed + dropped ? dropped / (completed + dropped) : null };
+  };
+  const outcomeChart = (id, title, field, isPct) => new Chart(document.getElementById(id), {
+    type: "bar",
+    data: { labels: programs, datasets: cohorts.map((c) => ({ label: c, backgroundColor: COHORT_COLOR[c], borderRadius: 4, maxBarThickness: 28,
+      data: programs.map((p) => { const v = agg(p, c)[field]; return v == null ? null : isPct ? Math.round(v * 1000) / 10 : Math.round(v * 100) / 100; }) })) },
+    options: { plugins: { title: { display: true, text: title, align: "start" },
+      tooltip: { callbacks: { label: (i) => `${i.dataset.label}: ${i.formattedValue}${isPct ? "%" : " points"}` } } },
+      scales: { y: { beginAtZero: true, ticks: { callback: (v) => isPct ? v + "%" : v } }, x: { grid: { display: false } } } }
+  });
+  outcomeChart("outcomeChange", "Average score change (post minus pre)", "change", false);
+  outcomeChart("outcomeDropout", "Dropout rate (of finished enrollments)", "dropout", true);
+  table("outcomeTable", [["Program"], ["Cohort"], ["People with pre+post", 1], ["Avg change", 1], ["Dropout rate", 1]],
+    programs.flatMap((p) => cohorts.map((c) => { const a = agg(p, c); return [p, c, fmt(a.n), a.change == null ? "–" : (a.change >= 0 ? "+" : "") + fmt(a.change, 2), pct(a.dropout)]; })));
+
+  // ---- Grants ----
+  const active = grants.filter((g) => g.spend_status !== "Closed");
+  const statusChip = (s) => ({ "On pace": chip(css("--good"), s, "✓"), "On track": chip(css("--good"), s, "✓"),
+    "Overspending": chip(css("--critical"), s, "▲"), "Underspending": chip(css("--warning"), s, "▼"),
+    "Behind": chip(css("--critical"), s, "!") }[s] || el("span", s));
+  table("grantTable", [["Grant"], ["Program"], ["Amount", 1], ["Time used", 1], ["Spent", 1], ["Deliverables", 1], ["Spending"], ["Delivery"]],
+    active.map((g) => [g.grant_name, g.program, "$" + fmt(g.amount), pct(g.pct_time_elapsed), pct(g.pct_spent), pct(g.pct_deliverables),
+      statusChip(g.spend_status), statusChip(g.deliverables_status)]));
+
+  // ---- Need context ----
+  const states = ["CA", "MI", "AZ", "GA", "SD"];
+  const months = [...new Set(need.map((r) => r.period_date))].sort();
+  const series = states.map((s, i) => ({ label: s, borderColor: SERIES[i], backgroundColor: SERIES[i], borderWidth: 2, pointRadius: 0, tension: 0.2,
+    data: months.map((m) => (need.find((r) => r.state === s && r.period_date === m) || {}).unemployment_rate ?? null) }));
+  series.push({ label: "US", borderColor: css("--us"), backgroundColor: css("--us"), borderDash: [6, 4], borderWidth: 2, pointRadius: 0,
+    data: months.map((m) => (need.find((r) => r.period_date === m) || {}).us_unemployment_rate ?? null) });
+  new Chart(document.getElementById("needTrend"), {
+    type: "line", data: { labels: months.map((m) => m.slice(0, 7)), datasets: series },
+    options: { interaction: { mode: "index", intersect: false }, spanGaps: true,
+      plugins: { title: { display: true, text: "Unemployment rate (%)", align: "start" },
+        tooltip: { callbacks: { label: (i) => `${i.dataset.label}: ${i.formattedValue}%` } } },
+      scales: { y: { ticks: { callback: (v) => v + "%" } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } } }
+  });
+  const lastMonth = months[months.length - 1];
+  const yearAgo = months.filter((m) => m <= lastMonth).slice(-12)[0];
+  table("needTable", [["State"], ["Latest rate", 1], ["vs US", 1], ["Our enrollments, last 12 months", 1], ["Federal WIOA $ per resident", 1]],
+    states.map((s) => {
+      const rows = need.filter((r) => r.state === s);
+      const last = rows.find((r) => r.period_date === lastMonth) || {};
+      const enr = rows.filter((r) => r.period_date >= yearAgo).reduce((a, r) => a + r.enrollments, 0);
+      const fed = rows.filter((r) => r.federal_wioa_per_capita != null).sort((a, b) => b.period_date.localeCompare(a.period_date))[0];
+      return [s, fmt(last.unemployment_rate, 1) + "%", (last.gap_vs_us > 0 ? "+" : "") + fmt(last.gap_vs_us, 1) + " pts", fmt(enr),
+        fed ? "$" + fmt(fed.federal_wioa_per_capita, 2) : "–"];
+    }));
+
+  // ---- Data health ----
+  const fails = qa.filter((q) => q.status === "FAIL");
+  table("qaTable", [["Status"], ["Check"], ["What it means"], ["Rows affected", 1]],
+    qa.map((q) => [q.status === "FAIL" ? chip(css("--critical"), "Fail", "✕") : chip(css("--good"), "Pass", "✓"),
+      q.check_name.replaceAll("_", " "), q.description, fmt(q.failing_rows)]));
+
+  // ---- KPIs ----
+  const all = programs.flatMap((p) => cohorts.map((c) => agg(p, c)));
+  const nAll = all.reduce((a, x) => a + x.n, 0);
+  const avgChange = all.reduce((a, x) => a + (x.change || 0) * x.n, 0) / nAll;
+  const flagged = active.filter((g) => g.spend_status !== "On pace" || g.deliverables_status !== "On track").length;
+  kpi("Enrolled to date", fmt(totEnrolled), `${pct(totEnrolled / totTarget)} of the ${fmt(totTarget)} target`);
+  kpi("Average survey score change", (avgChange >= 0 ? "+" : "") + fmt(avgChange, 2), `points on a 1–5 scale, ${fmt(nAll)} participants`);
+  kpi("Active grants needing attention", `${flagged} of ${active.length}`, "spending or delivery off pace");
+  kpi("Data-quality checks failing", `${fails.length} of ${qa.length}`, "see Data health below");
+})().catch((err) => {
+  const b = document.getElementById("banner");
+  b.append(el("div", `The data could not be loaded (${err.message}).`));
+});
+</script>
+</body>
+</html>
