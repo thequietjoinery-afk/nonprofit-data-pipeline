@@ -20,7 +20,7 @@ jobs:
           service_account: ${{ vars.WIF_SERVICE_ACCOUNT }}
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - run: npm install -g @dataform/cli@3.2.0
       - name: Tell Dataform which project to use (login comes from the step above)
         run: echo '{"projectId":"the-quiet-joinery-portfolio","location":"US"}' > .df-credentials.json
