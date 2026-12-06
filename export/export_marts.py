@@ -10,8 +10,9 @@ PROJECT = "the-quiet-joinery-portfolio"
 OUT = Path(__file__).resolve().parent.parent / "docs" / "data"
 
 QUERIES = {
-    "reach": "SELECT * FROM `{p}.marts.mart_reach` ORDER BY program, state, enrollment_month",
-    "outcomes": "SELECT * FROM `{p}.marts.mart_outcomes` ORDER BY program, state, cohort",
+    "sites": "SELECT program, state, site_name, enrollment_target FROM `{p}.staging.stg_sites` ORDER BY program, state",
+    "reach": "SELECT * FROM `{p}.marts.mart_reach` ORDER BY program, state, cohort, enrollment_month",
+    "outcomes": "SELECT * FROM `{p}.marts.mart_outcomes` ORDER BY program, state, cohort, enrollment_month",
     "grants": "SELECT * FROM `{p}.marts.mart_grant_performance` ORDER BY start_date, grant_name",
     "need_context": "SELECT * FROM `{p}.marts.mart_need_context` ORDER BY state, period_date",
     "qa": """SELECT check_name, category, description, failing_rows, status, checked_at

@@ -1,27 +1,22 @@
 config {
   type: "table",
   schema: "marts",
-  description: "Q1 Reach: monthly and cumulative enrollments per program site vs. its target.",
+  description: "Q1 Reach: enrollments per program site, cohort and month, with each site's enrollment target (target covers Jan 2024 - Dec 2026). Monthly grain so the dashboard can filter by date and compare periods.",
   bigquery: {
     partitionBy: "DATE_TRUNC(enrollment_month, MONTH)",
     clusterBy: ["program", "state"]
   }
 }
 
-WITH monthly AS (
-  SELECT site_id, enrollment_month AS month, COUNT(*) AS enrollments
-  FROM ${ref("stg_enrollments")}
-  WHERE enrollment_date IS NOT NULL
-  GROUP BY site_id, month
-)
-
 SELECT
   sites.program,
   sites.state,
   sites.site_name,
-  monthly.month AS enrollment_month,
-  monthly.enrollments,
-  SUM(monthly.enrollments) OVER (PARTITION BY sites.site_id ORDER BY monthly.month) AS cumulative_enrollments,
-  sites.enrollment_target
-FROM monthly
+  enrollments.cohort,
+  enrollments.enrollment_month,
+  COUNT(*) AS enrollments,
+  ANY_VALUE(sites.enrollment_target) AS site_enrollment_target
+FROM ${ref("stg_enrollments")} AS enrollments
 JOIN ${ref("stg_sites")} AS sites USING (site_id)
+WHERE enrollments.enrollment_date IS NOT NULL
+GROUP BY program, state, site_name, cohort, enrollment_month
