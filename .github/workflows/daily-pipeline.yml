@@ -1,0 +1,55 @@
+name: Daily pipeline
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 11:17 UTC = 6:17 am New York (winter time)
+  workflow_dispatch:         # keeps a manual "Run workflow" button too
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SF_DOMAIN: ${{ vars.SF_DOMAIN }}
+      SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
+      SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
+      BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      PYTHONPATH: ${{ github.workspace }}/generator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.WIF_SERVICE_ACCOUNT }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r generator/requirements.txt
+
+      - name: 1. Ingest Salesforce
+        working-directory: ingest
+        run: python ingest_salesforce.py
+      - name: 2. Ingest BLS unemployment
+        working-directory: ingest
+        run: python ingest_bls.py
+      - name: 3. Ingest USAspending grants
+        working-directory: ingest
+        run: python ingest_usaspending.py
+
+      - name: 4. Transform and test with Dataform
+        working-directory: dataform
+        run: |
+          npm install -g @dataform/cli@3.2.0
+          echo '{"projectId":"the-quiet-joinery-portfolio","location":"US"}' > .df-credentials.json
+          dataform run
+
+      - name: 5. Email QA results
+        if: always()   # send the email even if an earlier step failed
+        working-directory: qa
+        run: python send_qa_email.py
