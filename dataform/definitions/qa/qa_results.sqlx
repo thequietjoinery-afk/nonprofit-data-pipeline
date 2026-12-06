@@ -1,0 +1,68 @@
+config {
+  type: "incremental",
+  schema: "qa",
+  description: "SOFT data-quality checks. One row per check per run; history is kept (incremental). Feeds the daily QA email.",
+  bigquery: {
+    partitionBy: "DATE(checked_at)",
+    clusterBy: ["check_name"]
+  }
+}
+
+WITH checks AS (
+  SELECT 'duplicate_participants' AS check_name, 'uniqueness' AS category,
+    'Same email on more than one participant' AS description,
+    COUNT(*) AS failing_rows, STRING_AGG(email, ', ' LIMIT 5) AS examples
+  FROM (SELECT email FROM ${ref("stg_participants")} GROUP BY email HAVING COUNT(*) > 1)
+
+  UNION ALL
+  SELECT 'enrollments_missing_date', 'completeness', 'Enrollment has no enrollment date',
+    COUNT(*), STRING_AGG(enrollment_id, ', ' LIMIT 5)
+  FROM ${ref("stg_enrollments")} WHERE enrollment_date IS NULL
+
+  UNION ALL
+  SELECT 'orphan_survey_responses', 'integrity', 'Survey response for a participant not in the CRM',
+    COUNT(*), STRING_AGG(s.participant_id, ', ' LIMIT 5)
+  FROM ${ref("stg_survey")} AS s
+  LEFT JOIN ${ref("stg_participants")} AS p USING (participant_id)
+  WHERE p.participant_id IS NULL
+
+  UNION ALL
+  SELECT 'post_survey_without_pre', 'integrity', 'Post survey with no matching pre survey',
+    COUNT(*), STRING_AGG(post.response_id, ', ' LIMIT 5)
+  FROM ${ref("stg_survey")} AS post
+  LEFT JOIN ${ref("stg_survey")} AS pre
+    ON pre.participant_id = post.participant_id AND pre.site_id = post.site_id AND pre.survey_type = 'pre'
+  WHERE post.survey_type = 'post' AND pre.response_id IS NULL
+
+  UNION ALL
+  SELECT 'invalid_grant_spending', 'validity', 'Grant spending is negative or above the award',
+    COUNT(*), STRING_AGG(grant_name, ', ' LIMIT 5)
+  FROM ${ref("stg_grants")} WHERE amount_spent < 0 OR amount_spent > amount
+
+  UNION ALL
+  SELECT 'enrollment_date_in_future', 'validity', 'Enrollment date is after today',
+    COUNT(*), STRING_AGG(enrollment_id, ', ' LIMIT 5)
+  FROM ${ref("stg_enrollments")} WHERE enrollment_date > CURRENT_DATE()
+
+  UNION ALL
+  SELECT 'stale_survey_data', 'freshness', 'No new survey responses in more than 7 days',
+    IF(DATE_DIFF(CURRENT_DATE(), MAX(submitted_date), DAY) > 7, 1, 0),
+    CONCAT('Latest response: ', CAST(MAX(submitted_date) AS STRING))
+  FROM ${ref("stg_survey")}
+
+  UNION ALL
+  SELECT 'stale_unemployment_data', 'freshness', 'Latest BLS month is more than 100 days old',
+    IF(DATE_DIFF(CURRENT_DATE(), MAX(period_date), DAY) > 100, 1, 0),
+    CONCAT('Latest month: ', CAST(MAX(period_date) AS STRING))
+  FROM ${ref("stg_unemployment")}
+)
+
+SELECT
+  check_name,
+  category,
+  description,
+  failing_rows,
+  IF(failing_rows = 0, 'PASS', 'FAIL') AS status,
+  examples,
+  CURRENT_TIMESTAMP() AS checked_at
+FROM checks
