@@ -3,1485 +3,1629 @@
   "program": "Career Coaching",
   "state": "AZ",
   "site_name": "Career Coaching - AZ",
-  "enrollment_month": "2024-08-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "AZ",
-  "site_name": "Career Coaching - AZ",
-  "enrollment_month": "2024-09-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "AZ",
-  "site_name": "Career Coaching - AZ",
-  "enrollment_month": "2024-10-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "AZ",
-  "site_name": "Career Coaching - AZ",
+  "cohort": "Daytime",
   "enrollment_month": "2025-07-01",
-  "enrollments": 3,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 12
+  "enrollments": 2,
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "AZ",
   "site_name": "Career Coaching - AZ",
+  "cohort": "Daytime",
   "enrollment_month": "2025-10-01",
   "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "AZ",
   "site_name": "Career Coaching - AZ",
-  "enrollment_month": "2026-06-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "AZ",
-  "site_name": "Career Coaching - AZ",
-  "enrollment_month": "2026-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "AZ",
-  "site_name": "Career Coaching - AZ",
+  "cohort": "Daytime",
   "enrollment_month": "2026-09-01",
   "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "AZ",
   "site_name": "Career Coaching - AZ",
+  "cohort": "Daytime",
   "enrollment_month": "2026-10-01",
   "enrollments": 2,
-  "cumulative_enrollments": 13,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
-  "enrollment_month": "2024-03-01",
+  "state": "AZ",
+  "site_name": "Career Coaching - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2024-08-01",
+  "enrollments": 2,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "AZ",
+  "site_name": "Career Coaching - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2024-09-01",
   "enrollments": 1,
-  "cumulative_enrollments": 1,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
-  "enrollment_month": "2024-12-01",
+  "state": "AZ",
+  "site_name": "Career Coaching - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2024-10-01",
   "enrollments": 1,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
+  "state": "AZ",
+  "site_name": "Career Coaching - AZ",
+  "cohort": "Evening",
   "enrollment_month": "2025-07-01",
   "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
-  "enrollment_month": "2025-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
-  "enrollment_month": "2025-12-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
-  "enrollment_month": "2026-03-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
-  "enrollment_month": "2026-04-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
+  "state": "AZ",
+  "site_name": "Career Coaching - AZ",
+  "cohort": "Evening",
   "enrollment_month": "2026-06-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
-  "enrollment_month": "2026-07-01",
   "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
-  "state": "CA",
-  "site_name": "Career Coaching - CA",
+  "state": "AZ",
+  "site_name": "Career Coaching - AZ",
+  "cohort": "Evening",
   "enrollment_month": "2026-08-01",
   "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "CA",
   "site_name": "Career Coaching - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-03-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-03-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-07-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Daytime",
   "enrollment_month": "2026-09-01",
   "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Evening",
+  "enrollment_month": "2025-07-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Evening",
+  "enrollment_month": "2025-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Evening",
+  "enrollment_month": "2026-04-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "CA",
+  "site_name": "Career Coaching - CA",
+  "cohort": "Evening",
+  "enrollment_month": "2026-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "GA",
   "site_name": "Career Coaching - GA",
+  "cohort": "Daytime",
   "enrollment_month": "2024-06-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 12
+  "enrollments": 1,
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "GA",
   "site_name": "Career Coaching - GA",
+  "cohort": "Daytime",
   "enrollment_month": "2024-08-01",
   "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "GA",
   "site_name": "Career Coaching - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "GA",
+  "site_name": "Career Coaching - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "GA",
+  "site_name": "Career Coaching - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-05-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "GA",
+  "site_name": "Career Coaching - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "GA",
+  "site_name": "Career Coaching - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-11-01",
+  "enrollments": 2,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "GA",
+  "site_name": "Career Coaching - GA",
+  "cohort": "Evening",
+  "enrollment_month": "2024-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "GA",
+  "site_name": "Career Coaching - GA",
+  "cohort": "Evening",
   "enrollment_month": "2025-03-01",
   "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "GA",
   "site_name": "Career Coaching - GA",
+  "cohort": "Evening",
   "enrollment_month": "2025-06-01",
   "enrollments": 1,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "GA",
   "site_name": "Career Coaching - GA",
-  "enrollment_month": "2025-12-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "GA",
-  "site_name": "Career Coaching - GA",
-  "enrollment_month": "2026-02-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "GA",
-  "site_name": "Career Coaching - GA",
-  "enrollment_month": "2026-05-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "GA",
-  "site_name": "Career Coaching - GA",
-  "enrollment_month": "2026-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "GA",
-  "site_name": "Career Coaching - GA",
+  "cohort": "Evening",
   "enrollment_month": "2026-09-01",
   "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "GA",
-  "site_name": "Career Coaching - GA",
-  "enrollment_month": "2026-11-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "MI",
   "site_name": "Career Coaching - MI",
+  "cohort": "Daytime",
   "enrollment_month": "2024-03-01",
   "enrollments": 2,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "MI",
   "site_name": "Career Coaching - MI",
-  "enrollment_month": "2024-05-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "MI",
-  "site_name": "Career Coaching - MI",
+  "cohort": "Daytime",
   "enrollment_month": "2024-06-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "MI",
-  "site_name": "Career Coaching - MI",
-  "enrollment_month": "2024-07-01",
   "enrollments": 1,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "MI",
   "site_name": "Career Coaching - MI",
+  "cohort": "Daytime",
   "enrollment_month": "2025-06-01",
   "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "MI",
   "site_name": "Career Coaching - MI",
-  "enrollment_month": "2025-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "MI",
-  "site_name": "Career Coaching - MI",
+  "cohort": "Daytime",
   "enrollment_month": "2025-11-01",
   "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "MI",
   "site_name": "Career Coaching - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-05-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "MI",
+  "site_name": "Career Coaching - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "MI",
+  "site_name": "Career Coaching - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-07-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "MI",
+  "site_name": "Career Coaching - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2025-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "MI",
+  "site_name": "Career Coaching - MI",
+  "cohort": "Evening",
   "enrollment_month": "2026-01-01",
   "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "MI",
   "site_name": "Career Coaching - MI",
+  "cohort": "Evening",
   "enrollment_month": "2026-04-01",
   "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "MI",
   "site_name": "Career Coaching - MI",
+  "cohort": "Evening",
   "enrollment_month": "2026-08-01",
   "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2024-01-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 12
+  "enrollments": 1,
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2024-03-01",
   "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2024-12-01",
   "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
-  "enrollment_month": "2025-04-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "SD",
-  "site_name": "Career Coaching - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2025-07-01",
   "enrollments": 1,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2025-08-01",
   "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2025-11-01",
   "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2026-02-01",
   "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
-  "enrollment_month": "2026-05-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 12
- },
- {
-  "program": "Career Coaching",
-  "state": "SD",
-  "site_name": "Career Coaching - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2026-11-01",
   "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
   "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2026-12-01",
   "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 12
+  "site_enrollment_target": 12
  },
  {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2024-02-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2024-04-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2024-09-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2024-10-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2025-01-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2025-02-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2025-04-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2025-05-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2025-09-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2026-10-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "AZ",
-  "site_name": "Digital Skills - AZ",
-  "enrollment_month": "2026-11-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 13,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
+  "program": "Career Coaching",
+  "state": "SD",
+  "site_name": "Career Coaching - SD",
+  "cohort": "Evening",
   "enrollment_month": "2024-01-01",
   "enrollments": 1,
-  "cumulative_enrollments": 1,
-  "enrollment_target": 20
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "SD",
+  "site_name": "Career Coaching - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2025-04-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "SD",
+  "site_name": "Career Coaching - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2026-05-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
  },
  {
   "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Daytime",
   "enrollment_month": "2024-02-01",
-  "enrollments": 3,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
-  "enrollment_month": "2024-04-01",
   "enrollments": 1,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
-  "enrollment_month": "2024-11-01",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-09-01",
   "enrollments": 1,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Daytime",
   "enrollment_month": "2025-01-01",
   "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
-  "enrollment_month": "2025-02-01",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-04-01",
   "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Daytime",
   "enrollment_month": "2025-05-01",
   "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
-  "enrollment_month": "2025-06-01",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-09-01",
   "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
-  "enrollment_month": "2025-11-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "CA",
-  "site_name": "Digital Skills - CA",
-  "enrollment_month": "2026-06-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
-  "enrollment_month": "2024-02-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 1,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
-  "enrollment_month": "2024-07-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
-  "enrollment_month": "2024-09-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
-  "enrollment_month": "2024-10-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
-  "enrollment_month": "2025-02-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
-  "enrollment_month": "2025-12-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
-  "enrollment_month": "2026-01-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
-  "enrollment_month": "2026-02-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
-  "enrollment_month": "2026-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "GA",
-  "site_name": "Digital Skills - GA",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Daytime",
   "enrollment_month": "2026-10-01",
   "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2024-02-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2024-03-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2024-04-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2024-05-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2024-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2024-09-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2024-11-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2025-06-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2025-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2025-10-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2025-12-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 13,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "MI",
-  "site_name": "Digital Skills - MI",
-  "enrollment_month": "2026-05-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 14,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Evening",
   "enrollment_month": "2024-02-01",
   "enrollments": 1,
-  "cumulative_enrollments": 1,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Evening",
   "enrollment_month": "2024-04-01",
   "enrollments": 1,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
-  "enrollment_month": "2024-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
-  "enrollment_month": "2024-11-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
-  "enrollment_month": "2025-01-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
-  "enrollment_month": "2025-06-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
-  "enrollment_month": "2026-05-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 20
- },
- {
-  "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
-  "enrollment_month": "2026-07-01",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2024-10-01",
   "enrollments": 2,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
-  "enrollment_month": "2026-08-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 20
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2025-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
  },
  {
   "program": "Digital Skills",
-  "state": "SD",
-  "site_name": "Digital Skills - SD",
+  "state": "AZ",
+  "site_name": "Digital Skills - AZ",
+  "cohort": "Evening",
   "enrollment_month": "2026-11-01",
   "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 20
+  "site_enrollment_target": 20
  },
  {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-01-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-02-01",
+  "enrollments": 2,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-05-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Evening",
+  "enrollment_month": "2024-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Evening",
   "enrollment_month": "2024-04-01",
   "enrollments": 1,
-  "cumulative_enrollments": 1,
-  "enrollment_target": 16
+  "site_enrollment_target": 20
  },
  {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
-  "enrollment_month": "2024-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
-  "enrollment_month": "2024-09-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Evening",
   "enrollment_month": "2024-11-01",
   "enrollments": 1,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 16
+  "site_enrollment_target": 20
  },
  {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Evening",
   "enrollment_month": "2025-01-01",
   "enrollments": 1,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 16
+  "site_enrollment_target": 20
  },
  {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
-  "enrollment_month": "2025-07-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
-  "enrollment_month": "2025-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Evening",
   "enrollment_month": "2025-11-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 16
+  "enrollments": 1,
+  "site_enrollment_target": 20
  },
  {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-07-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-10-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Daytime",
   "enrollment_month": "2025-12-01",
   "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 16
+  "site_enrollment_target": 20
  },
  {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
-  "enrollment_month": "2026-04-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 13,
-  "enrollment_target": 16
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-01-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
  },
  {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-10-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Evening",
+  "enrollment_month": "2024-09-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Evening",
+  "enrollment_month": "2025-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "GA",
+  "site_name": "Digital Skills - GA",
+  "cohort": "Evening",
+  "enrollment_month": "2026-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-03-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-09-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-11-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-10-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Daytime",
   "enrollment_month": "2026-05-01",
   "enrollments": 1,
-  "cumulative_enrollments": 14,
-  "enrollment_target": 16
+  "site_enrollment_target": 20
  },
  {
-  "program": "Job Readiness",
-  "state": "AZ",
-  "site_name": "Job Readiness - AZ",
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-02-01",
+  "enrollments": 2,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-04-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-05-01",
+  "enrollments": 2,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "MI",
+  "site_name": "Digital Skills - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2025-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-11-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-01-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-05-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Daytime",
   "enrollment_month": "2026-07-01",
   "enrollments": 1,
-  "cumulative_enrollments": 15,
-  "enrollment_target": 16
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-08-01",
+  "enrollments": 2,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2024-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2024-04-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2024-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2025-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2026-07-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2026-11-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
  },
  {
   "program": "Job Readiness",
   "state": "AZ",
   "site_name": "Job Readiness - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-09-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-11-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-01-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-07-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-04-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-07-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2024-04-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2024-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2024-09-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2025-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2025-11-01",
+  "enrollments": 2,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2026-04-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2026-05-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Evening",
   "enrollment_month": "2026-09-01",
   "enrollments": 1,
-  "cumulative_enrollments": 16,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
   "state": "CA",
   "site_name": "Job Readiness - CA",
-  "enrollment_month": "2024-05-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 1,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "CA",
-  "site_name": "Job Readiness - CA",
+  "cohort": "Daytime",
   "enrollment_month": "2024-12-01",
   "enrollments": 1,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
   "state": "CA",
   "site_name": "Job Readiness - CA",
+  "cohort": "Daytime",
   "enrollment_month": "2025-03-01",
   "enrollments": 2,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
   "state": "CA",
   "site_name": "Job Readiness - CA",
+  "cohort": "Daytime",
   "enrollment_month": "2025-05-01",
   "enrollments": 1,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
   "state": "CA",
   "site_name": "Job Readiness - CA",
+  "cohort": "Daytime",
   "enrollment_month": "2025-08-01",
   "enrollments": 1,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
   "state": "CA",
   "site_name": "Job Readiness - CA",
-  "enrollment_month": "2025-09-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "CA",
-  "site_name": "Job Readiness - CA",
-  "enrollment_month": "2025-10-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "CA",
-  "site_name": "Job Readiness - CA",
-  "enrollment_month": "2025-12-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "CA",
-  "site_name": "Job Readiness - CA",
-  "enrollment_month": "2026-01-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "CA",
-  "site_name": "Job Readiness - CA",
+  "cohort": "Daytime",
   "enrollment_month": "2026-03-01",
   "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
   "state": "CA",
   "site_name": "Job Readiness - CA",
+  "cohort": "Daytime",
   "enrollment_month": "2026-07-01",
   "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
   "state": "CA",
   "site_name": "Job Readiness - CA",
+  "cohort": "Daytime",
   "enrollment_month": "2026-08-01",
   "enrollments": 1,
-  "cumulative_enrollments": 13,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
   "state": "CA",
   "site_name": "Job Readiness - CA",
+  "cohort": "Daytime",
   "enrollment_month": "2026-11-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 15,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2024-01-01",
   "enrollments": 1,
-  "cumulative_enrollments": 1,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2024-03-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2024-04-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2025-01-01",
-  "enrollments": 4,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2025-06-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2025-10-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2025-12-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2026-03-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2026-06-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2026-09-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 13,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "GA",
-  "site_name": "Job Readiness - GA",
-  "enrollment_month": "2026-12-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 15,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2024-03-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 1,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
+  "state": "CA",
+  "site_name": "Job Readiness - CA",
+  "cohort": "Evening",
   "enrollment_month": "2024-05-01",
   "enrollments": 1,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2024-06-01",
+  "state": "CA",
+  "site_name": "Job Readiness - CA",
+  "cohort": "Evening",
+  "enrollment_month": "2025-09-01",
   "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2024-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2024-12-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 5,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2025-02-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2025-06-01",
-  "enrollments": 3,
-  "cumulative_enrollments": 9,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2025-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
+  "state": "CA",
+  "site_name": "Job Readiness - CA",
+  "cohort": "Evening",
   "enrollment_month": "2025-10-01",
   "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2025-11-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 13,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2026-11-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 15,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "MI",
-  "site_name": "Job Readiness - MI",
-  "enrollment_month": "2026-12-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 16,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2024-01-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 2,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2024-04-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 3,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2024-06-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 4,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2025-05-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 6,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2025-06-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 7,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2025-08-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 8,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2025-10-01",
-  "enrollments": 2,
-  "cumulative_enrollments": 10,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2025-11-01",
-  "enrollments": 1,
-  "cumulative_enrollments": 11,
-  "enrollment_target": 16
- },
- {
-  "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
+  "state": "CA",
+  "site_name": "Job Readiness - CA",
+  "cohort": "Evening",
   "enrollment_month": "2025-12-01",
   "enrollments": 1,
-  "cumulative_enrollments": 12,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2026-02-01",
+  "state": "CA",
+  "site_name": "Job Readiness - CA",
+  "cohort": "Evening",
+  "enrollment_month": "2026-01-01",
   "enrollments": 1,
-  "cumulative_enrollments": 13,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
-  "enrollment_month": "2026-10-01",
+  "state": "CA",
+  "site_name": "Job Readiness - CA",
+  "cohort": "Evening",
+  "enrollment_month": "2026-11-01",
   "enrollments": 1,
-  "cumulative_enrollments": 14,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
  },
  {
   "program": "Job Readiness",
-  "state": "SD",
-  "site_name": "Job Readiness - SD",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-01-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-04-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-01-01",
+  "enrollments": 3,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-10-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-03-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Daytime",
   "enrollment_month": "2026-12-01",
   "enrollments": 1,
-  "cumulative_enrollments": 15,
-  "enrollment_target": 16
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Evening",
+  "enrollment_month": "2024-03-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Evening",
+  "enrollment_month": "2025-01-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Evening",
+  "enrollment_month": "2026-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Evening",
+  "enrollment_month": "2026-09-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "GA",
+  "site_name": "Job Readiness - GA",
+  "cohort": "Evening",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-06-01",
+  "enrollments": 3,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-10-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-11-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-11-01",
+  "enrollments": 2,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-03-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-05-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2024-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2025-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2025-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2025-11-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2024-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-05-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-08-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-10-01",
+  "enrollments": 2,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-11-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2025-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2024-01-01",
+  "enrollments": 2,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2024-04-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2025-05-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2025-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2026-02-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2026-10-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
  }
 ]
