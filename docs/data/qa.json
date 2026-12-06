@@ -5,7 +5,7 @@
   "description": "Enrollment has no enrollment date",
   "failing_rows": 8,
   "status": "FAIL",
-  "checked_at": "2026-12-06 05:53:32.684129+00:00"
+  "checked_at": "2026-12-06 11:56:36.951236+00:00"
  },
  {
   "check_name": "duplicate_participants",
@@ -13,7 +13,7 @@
   "description": "Same email on more than one participant",
   "failing_rows": 5,
   "status": "FAIL",
-  "checked_at": "2026-12-06 05:53:32.684129+00:00"
+  "checked_at": "2026-12-06 11:56:36.951236+00:00"
  },
  {
   "check_name": "orphan_survey_responses",
@@ -21,23 +21,7 @@
   "description": "Survey response for a participant not in the CRM",
   "failing_rows": 5,
   "status": "FAIL",
-  "checked_at": "2026-12-06 05:53:32.684129+00:00"
- },
- {
-  "check_name": "stale_unemployment_data",
-  "category": "freshness",
-  "description": "Latest BLS month is more than 100 days old",
-  "failing_rows": 0,
-  "status": "PASS",
-  "checked_at": "2026-12-06 05:53:32.684129+00:00"
- },
- {
-  "check_name": "stale_survey_data",
-  "category": "freshness",
-  "description": "No new survey responses in more than 7 days",
-  "failing_rows": 0,
-  "status": "PASS",
-  "checked_at": "2026-12-06 05:53:32.684129+00:00"
+  "checked_at": "2026-12-06 11:56:36.951236+00:00"
  },
  {
   "check_name": "enrollment_date_in_future",
@@ -45,15 +29,15 @@
   "description": "Enrollment date is after today",
   "failing_rows": 0,
   "status": "PASS",
-  "checked_at": "2026-12-06 05:53:32.684129+00:00"
+  "checked_at": "2026-12-06 11:56:36.951236+00:00"
  },
  {
-  "check_name": "post_survey_without_pre",
-  "category": "integrity",
-  "description": "Post survey with no matching pre survey",
+  "check_name": "stale_survey_data",
+  "category": "freshness",
+  "description": "No new survey responses in more than 7 days",
   "failing_rows": 0,
   "status": "PASS",
-  "checked_at": "2026-12-06 05:53:32.684129+00:00"
+  "checked_at": "2026-12-06 11:56:36.951236+00:00"
  },
  {
   "check_name": "invalid_grant_spending",
@@ -61,6 +45,22 @@
   "description": "Grant spending is negative or above the award",
   "failing_rows": 0,
   "status": "PASS",
-  "checked_at": "2026-12-06 05:53:32.684129+00:00"
+  "checked_at": "2026-12-06 11:56:36.951236+00:00"
+ },
+ {
+  "check_name": "post_survey_without_pre",
+  "category": "integrity",
+  "description": "Post survey with no matching pre survey",
+  "failing_rows": 0,
+  "status": "PASS",
+  "checked_at": "2026-12-06 11:56:36.951236+00:00"
+ },
+ {
+  "check_name": "stale_unemployment_data",
+  "category": "freshness",
+  "description": "Latest BLS month is more than 100 days old",
+  "failing_rows": 0,
+  "status": "PASS",
+  "checked_at": "2026-12-06 11:56:36.951236+00:00"
  }
 ]
