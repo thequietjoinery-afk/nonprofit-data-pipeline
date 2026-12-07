@@ -54,6 +54,19 @@
  {
   "program": "Career Coaching",
   "state": "AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "completed": 0,
+  "dropped": 0,
+  "participants_with_pre_and_post": 0,
+  "sum_pre_score": null,
+  "sum_post_score": null,
+  "sum_score_change": null
+ },
+ {
+  "program": "Career Coaching",
+  "state": "AZ",
   "cohort": "Evening",
   "enrollment_month": "2024-08-01",
   "enrollments": 2,
@@ -964,6 +977,19 @@
  {
   "program": "Digital Skills",
   "state": "CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "completed": 0,
+  "dropped": 0,
+  "participants_with_pre_and_post": 0,
+  "sum_pre_score": null,
+  "sum_post_score": null,
+  "sum_score_change": null
+ },
+ {
+  "program": "Digital Skills",
+  "state": "CA",
   "cohort": "Evening",
   "enrollment_month": "2024-02-01",
   "enrollments": 1,
@@ -1383,12 +1409,12 @@
   "cohort": "Daytime",
   "enrollment_month": "2026-08-01",
   "enrollments": 2,
-  "completed": 0,
+  "completed": 1,
   "dropped": 1,
-  "participants_with_pre_and_post": 0,
-  "sum_pre_score": null,
-  "sum_post_score": null,
-  "sum_score_change": null
+  "participants_with_pre_and_post": 1,
+  "sum_pre_score": 3.0,
+  "sum_post_score": 3.0,
+  "sum_score_change": 0.0
  },
  {
   "program": "Digital Skills",

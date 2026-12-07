@@ -39,6 +39,15 @@
   "program": "Career Coaching",
   "state": "AZ",
   "site_name": "Career Coaching - AZ",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "AZ",
+  "site_name": "Career Coaching - AZ",
   "cohort": "Evening",
   "enrollment_month": "2024-08-01",
   "enrollments": 2,
@@ -662,6 +671,15 @@
   "site_name": "Digital Skills - CA",
   "cohort": "Daytime",
   "enrollment_month": "2026-06-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "CA",
+  "site_name": "Digital Skills - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-12-01",
   "enrollments": 1,
   "site_enrollment_target": 20
  },
