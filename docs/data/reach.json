@@ -406,6 +406,15 @@
  },
  {
   "program": "Career Coaching",
+  "state": "MI",
+  "site_name": "Career Coaching - MI",
+  "cohort": "Evening",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
   "state": "SD",
   "site_name": "Career Coaching - SD",
   "cohort": "Daytime",
