@@ -1189,6 +1189,15 @@
  },
  {
   "program": "Job Readiness",
+  "state": "AZ",
+  "site_name": "Job Readiness - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
   "state": "CA",
   "site_name": "Job Readiness - CA",
   "cohort": "Daytime",
@@ -1256,6 +1265,15 @@
   "site_name": "Job Readiness - CA",
   "cohort": "Daytime",
   "enrollment_month": "2026-11-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "CA",
+  "site_name": "Job Readiness - CA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-12-01",
   "enrollments": 1,
   "site_enrollment_target": 16
  },
