@@ -369,12 +369,12 @@
   "cohort": "Daytime",
   "enrollment_month": "2026-08-01",
   "enrollments": 1,
-  "completed": 0,
+  "completed": 1,
   "dropped": 0,
-  "participants_with_pre_and_post": 0,
-  "sum_pre_score": null,
-  "sum_post_score": null,
-  "sum_score_change": null
+  "participants_with_pre_and_post": 1,
+  "sum_pre_score": 2.67,
+  "sum_post_score": 3.67,
+  "sum_score_change": 1.0
  },
  {
   "program": "Career Coaching",
@@ -589,7 +589,7 @@
   "state": "MI",
   "cohort": "Evening",
   "enrollment_month": "2026-12-01",
-  "enrollments": 2,
+  "enrollments": 3,
   "completed": 0,
   "dropped": 0,
   "participants_with_pre_and_post": 0,
