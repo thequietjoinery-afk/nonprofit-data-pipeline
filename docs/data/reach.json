@@ -491,7 +491,7 @@
   "site_name": "Career Coaching - SD",
   "cohort": "Daytime",
   "enrollment_month": "2026-12-01",
-  "enrollments": 2,
+  "enrollments": 3,
   "site_enrollment_target": 12
  },
  {
@@ -996,6 +996,15 @@
   "cohort": "Daytime",
   "enrollment_month": "2026-08-01",
   "enrollments": 2,
+  "site_enrollment_target": 20
+ },
+ {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
   "site_enrollment_target": 20
  },
  {
