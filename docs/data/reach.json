@@ -273,6 +273,15 @@
   "program": "Career Coaching",
   "state": "GA",
   "site_name": "Career Coaching - GA",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
+  "state": "GA",
+  "site_name": "Career Coaching - GA",
   "cohort": "Evening",
   "enrollment_month": "2024-06-01",
   "enrollments": 1,
