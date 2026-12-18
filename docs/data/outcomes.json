@@ -1547,6 +1547,19 @@
   "sum_score_change": null
  },
  {
+  "program": "Digital Skills",
+  "state": "SD",
+  "cohort": "Evening",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "completed": 0,
+  "dropped": 0,
+  "participants_with_pre_and_post": 0,
+  "sum_pre_score": null,
+  "sum_post_score": null,
+  "sum_score_change": null
+ },
+ {
   "program": "Job Readiness",
   "state": "AZ",
   "cohort": "Daytime",
@@ -1863,7 +1876,7 @@
   "state": "CA",
   "cohort": "Daytime",
   "enrollment_month": "2026-12-01",
-  "enrollments": 1,
+  "enrollments": 2,
   "completed": 0,
   "dropped": 0,
   "participants_with_pre_and_post": 0,

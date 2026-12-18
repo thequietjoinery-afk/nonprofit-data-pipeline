@@ -1071,6 +1071,15 @@
   "site_enrollment_target": 20
  },
  {
+  "program": "Digital Skills",
+  "state": "SD",
+  "site_name": "Digital Skills - SD",
+  "cohort": "Evening",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 20
+ },
+ {
   "program": "Job Readiness",
   "state": "AZ",
   "site_name": "Job Readiness - AZ",
@@ -1292,7 +1301,7 @@
   "site_name": "Job Readiness - CA",
   "cohort": "Daytime",
   "enrollment_month": "2026-12-01",
-  "enrollments": 1,
+  "enrollments": 2,
   "site_enrollment_target": 16
  },
  {
