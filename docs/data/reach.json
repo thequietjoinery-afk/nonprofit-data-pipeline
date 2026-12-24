@@ -1369,6 +1369,15 @@
  },
  {
   "program": "Job Readiness",
+  "state": "CA",
+  "site_name": "Job Readiness - CA",
+  "cohort": "Evening",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
   "state": "GA",
   "site_name": "Job Readiness - GA",
   "cohort": "Daytime",
@@ -1652,6 +1661,15 @@
   "site_name": "Job Readiness - SD",
   "cohort": "Daytime",
   "enrollment_month": "2025-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "SD",
+  "site_name": "Job Readiness - SD",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-12-01",
   "enrollments": 1,
   "site_enrollment_target": 16
  },
