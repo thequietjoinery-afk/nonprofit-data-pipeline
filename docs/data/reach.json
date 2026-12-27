@@ -100,6 +100,15 @@
  },
  {
   "program": "Career Coaching",
+  "state": "AZ",
+  "site_name": "Career Coaching - AZ",
+  "cohort": "Evening",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
+  "site_enrollment_target": 12
+ },
+ {
+  "program": "Career Coaching",
   "state": "CA",
   "site_name": "Career Coaching - CA",
   "cohort": "Daytime",
@@ -1373,7 +1382,7 @@
   "site_name": "Job Readiness - CA",
   "cohort": "Evening",
   "enrollment_month": "2026-12-01",
-  "enrollments": 1,
+  "enrollments": 2,
   "site_enrollment_target": 16
  },
  {
