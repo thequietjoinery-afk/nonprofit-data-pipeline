@@ -1319,7 +1319,7 @@
   "site_name": "Job Readiness - CA",
   "cohort": "Daytime",
   "enrollment_month": "2026-12-01",
-  "enrollments": 3,
+  "enrollments": 4,
   "site_enrollment_target": 16
  },
  {
@@ -1536,6 +1536,15 @@
   "cohort": "Daytime",
   "enrollment_month": "2026-11-01",
   "enrollments": 2,
+  "site_enrollment_target": 16
+ },
+ {
+  "program": "Job Readiness",
+  "state": "MI",
+  "site_name": "Job Readiness - MI",
+  "cohort": "Daytime",
+  "enrollment_month": "2026-12-01",
+  "enrollments": 1,
   "site_enrollment_target": 16
  },
  {
