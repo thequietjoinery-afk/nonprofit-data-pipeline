@@ -98,8 +98,8 @@
   "pct_time_elapsed": 1.0,
   "pct_spent": 0.9932159,
   "pct_deliverables": 1.0416666666666667,
-  "spend_status": "On pace",
-  "deliverables_status": "On track"
+  "spend_status": "Closed",
+  "deliverables_status": "Closed"
  },
  {
   "grant_id": "006aj00000iIfY8AAK",
@@ -115,8 +115,8 @@
   "pct_time_elapsed": 1.0,
   "pct_spent": 0.969888056,
   "pct_deliverables": 0.9722222222222222,
-  "spend_status": "On pace",
-  "deliverables_status": "On track"
+  "spend_status": "Closed",
+  "deliverables_status": "Closed"
  },
  {
   "grant_id": "006aj00000iIfY9AAK",
@@ -132,8 +132,8 @@
   "pct_time_elapsed": 1.0,
   "pct_spent": 0.97990985,
   "pct_deliverables": 1.0125,
-  "spend_status": "On pace",
-  "deliverables_status": "On track"
+  "spend_status": "Closed",
+  "deliverables_status": "Closed"
  },
  {
   "grant_id": "006aj00000iIfY7AAK",
@@ -149,8 +149,8 @@
   "pct_time_elapsed": 1.0,
   "pct_spent": 0.99294428,
   "pct_deliverables": 0.95,
-  "spend_status": "On pace",
-  "deliverables_status": "On track"
+  "spend_status": "Closed",
+  "deliverables_status": "Closed"
  },
  {
   "grant_id": "006aj00000iIfYCAA0",
@@ -166,8 +166,8 @@
   "pct_time_elapsed": 1.0,
   "pct_spent": 0.9392798,
   "pct_deliverables": 0.45,
-  "spend_status": "On pace",
-  "deliverables_status": "Behind"
+  "spend_status": "Closed",
+  "deliverables_status": "Closed"
  },
  {
   "grant_id": "006aj00000iIfYAAA0",
@@ -175,13 +175,13 @@
   "funder": "Copperleaf Giving Circle (fictional)",
   "program": "Career Coaching",
   "amount": 80000.0,
-  "amount_spent": 68571.37,
+  "amount_spent": 68796.2,
   "start_date": "2026-03-01",
   "end_date": "2027-02-28",
   "deliverables_target": 32,
   "deliverables_completed": 28,
-  "pct_time_elapsed": 0.8379120879120879,
-  "pct_spent": 0.857142125,
+  "pct_time_elapsed": 0.8406593406593407,
+  "pct_spent": 0.8599525,
   "pct_deliverables": 0.875,
   "spend_status": "On pace",
   "deliverables_status": "On track"
@@ -192,13 +192,13 @@
   "funder": "Ridgeway Opportunity Fund (fictional)",
   "program": "Job Readiness",
   "amount": 120000.0,
-  "amount_spent": 108840.66,
+  "amount_spent": 109351.65,
   "start_date": "2026-06-01",
   "end_date": "2027-05-31",
   "deliverables_target": 48,
   "deliverables_completed": 28,
-  "pct_time_elapsed": 0.5851648351648352,
-  "pct_spent": 0.9070055,
+  "pct_time_elapsed": 0.5879120879120879,
+  "pct_spent": 0.91126375,
   "pct_deliverables": 0.5833333333333334,
   "spend_status": "Overspending",
   "deliverables_status": "On track"
